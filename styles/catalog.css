@@ -1,0 +1,10 @@
+/* Fragment filters also work before hydration and with JavaScript disabled. */
+.catalog:not(:has(.filter-anchor:target)) [data-groups]:not([data-groups~="products"]),
+.catalog:has(#products:target) [data-groups]:not([data-groups~="products"]),
+.catalog:has(#best:target) [data-groups]:not([data-groups~="best"]),
+.catalog:has(#new:target) [data-groups]:not([data-groups~="new"]),
+.catalog:has(#tees:target) [data-groups]:not([data-groups~="tees"]),
+.catalog:has(#hoodies:target) [data-groups]:not([data-groups~="hoodies"]),
+.catalog:has(#nature:target) [data-groups]:not([data-groups~="nature"]),
+.catalog:has(#art:target) [data-groups]:not([data-groups~="art"]),
+.catalog:has(#cosmos:target) [data-groups]:not([data-groups~="cosmos"]) { display: none; }

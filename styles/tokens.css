@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light;
+  --background: #f7f6f2;
+  --foreground: #211f1b;
+  --surface: #fffefa;
+  --muted: #eeece5;
+  --muted-foreground: #605d55;
+  --primary: #24231f;
+  --primary-foreground: #fffdfa;
+  --border: #dfdcd2;
+  --control-border: #8d877b;
+  --accent: #874c35;
+  --ring: #99583b;
+  --success: #356144;
+  --error: #a22929;
+  --warning: #825a25;
+  --olive: #424a3b;
+  --on-olive: #fffdfa;
+  --paper: #fffdfa;
+  --footer: #22231f;
+  --footer-copy: #dad7ce;
+  --footer-line: #5b5b51;
+  --image-text: #fffdfa;
+  --image-shade: rgb(19 17 14 / 83%);
+  --image-button: #fffdf6;
+  --image-button-text: #23211e;
+  --image-accent: #8c4d39;
+  --backdrop: rgb(18 16 13 / 58%);
+  --shadow: 0 16px 48px rgb(19 17 14 / 14%);
+  --campaign-base: #d3bda2;
+  --campaign-gradient: linear-gradient(to left, rgb(241 226 207 / 75%) 28%, rgb(241 226 207 / 0%) 66%);
+  --campaign-foreground: #231f19;
+  --campaign-accent: #763e28;
+  --campaign-button: #282520;
+  --campaign-button-foreground: #fffdfa;
+  --container: 1440px;
+  --gutter: clamp(16px, 3.2vw, 44px);
+  --section-gap: clamp(36px, 4vw, 60px);
+  --grid-gap: clamp(12px, 1.4vw, 20px);
+  --radius: 10px;
+  --touch: 44px;
+  --motion: 180ms ease;
+  --text-hero: clamp(2.5rem, 5.2vw, 5.375rem);
+  --text-page: clamp(2.125rem, 4vw, 3.75rem);
+  --text-section: clamp(1.375rem, 2.45vw, 2.375rem);
+  --text-card: clamp(.875rem, 1.4vw, 1.125rem);
+  --text-small: .875rem;
+  --text-caption-size: .75rem;
+  --text-price: .9375rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #151513;
+  --foreground: #f4f1e9;
+  --surface: #1d1d19;
+  --muted: #262620;
+  --muted-foreground: #c2bdb1;
+  --primary: #f1ede2;
+  --primary-foreground: #24211c;
+  --border: #38372f;
+  --control-border: #858071;
+  --accent: #e2a789;
+  --ring: #e1a782;
+  --success: #a7d6b1;
+  --error: #ffabaa;
+  --warning: #e9c18c;
+  --olive: #30362c;
+  --on-olive: #f3efe6;
+  --footer: #10110f;
+  --footer-copy: #cecbc2;
+  --footer-line: #53544c;
+  --backdrop: rgb(7 7 6 / 72%);
+  --campaign-base: #23221f;
+  --campaign-gradient: linear-gradient(
+    to left,
+    #191816 0%,
+    rgb(25 24 22 / 97%) 12%,
+    rgb(25 24 22 / 87%) 25%,
+    rgb(25 24 22 / 70%) 38%,
+    rgb(25 24 22 / 46%) 49%,
+    rgb(25 24 22 / 24%) 59%,
+    rgb(25 24 22 / 9%) 68%,
+    rgb(25 24 22 / 0%) 80%
+  );
+  --campaign-mobile-gradient: linear-gradient(
+    to bottom,
+    transparent 24%,
+    color-mix(in srgb, var(--muted) 18%, transparent) 50%,
+    color-mix(in srgb, var(--muted) 63%, transparent) 79%,
+    var(--muted) 100%
+  );
+  --campaign-foreground: #faf4e9;
+  --campaign-accent: #efb193;
+  --campaign-button: #f2ebe0;
+  --campaign-button-foreground: #22201c;
+}

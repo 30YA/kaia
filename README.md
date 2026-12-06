@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# کایا
 
-## Getting Started
+فروشگاه فارسی تیشرت و هودی با طرح‌های هنری اختصاصی. صفحهٔ اصلی و کاتالوگ محصولات با داده‌های محلی در دسترس‌اند.
 
-First, run the development server:
+## اجرا
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+پروژه با Next.js 16، React 19، TypeScript در حالت strict، Tailwind CSS 4 و pnpm ساخته شده است. از نسخهٔ pnpm ثبت‌شده در `package.json` استفاده کنید.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+صفحهٔ اصلی روی `http://localhost:3000` باز می‌شود. برای بررسی و اجرای نسخهٔ تولید:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+تست‌های Node قرارداد URL، فیلترها، مرتب‌سازی و صفحه‌بندی کاتالوگ، موجودی و قیمت سبد و فرمت فارسی قیمت را پوشش می‌دهند.
 
-## Learn More
+## معماری و داده
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` مسیرها، متادیتا، فونت محلی و ترکیب صفحه را نگه می‌دارد. `components/layout/` پوستهٔ سایت و کنترل پنجره‌ها را در بر می‌گیرد.
+- `features/home/` بخش‌های محتوایی و فیلترهای محلی صفحهٔ اصلی را نگه می‌دارد. لینک دسته‌ها و مجموعه‌ها به کاتالوگ `/products` می‌رسند.
+- `features/products/types.ts` قرارداد کاتالوگ و شناسه‌های پایدار کالا، دسته، مجموعه و گونه را تعریف می‌کند. قیمت‌های عددی بر حسب تومان هستند.
+- برای افزودن کالا، عکس WebP را در `public/images/products/` قرار دهید و ردیفی در `features/products/data.ts` با نامک یکتا، دسته، رنگ، قیمت و مجموعه‌های معتبر اضافه کنید. گونه‌های محلی از ترکیب رنگ و سایز ساخته می‌شوند. دادهٔ مجموعه‌ها در `features/collections/data.ts` است.
+- برای اتصال API، منبع داده را در `features/products/service.ts` و `features/collections/service.ts` جایگزین کنید. اشیای خروجی را به قراردادهای دامنه نگاشت و در صورت نیاز فراخوانی‌ها را در سطح سرور await کنید. سبد با شناسهٔ گونه به قیمت و موجودی کاتالوگ متصل است. هنگام اتصال سفارش واقعی، اعتبارسنجی موجودی و قیمت باید روی سرور انجام شود.
+- محتوای اصلی با Server Components رندر می‌شود. Client Components در مرز کنترل تم، فیلتر، پنجره‌ها و فرم قرار دارند. سبد و علاقه‌مندی دو Zustand store مستقل با کلیدهای `kaia-cart` و `kaia-wishlist` دارند. پنجره‌ها از `dialog.showModal()` بومی برای مدیریت مودال و کیبورد استفاده می‌کنند.
+- توکن‌های معنایی رنگ، تایپوگرافی و چیدمان در `styles/tokens.css` به Tailwind متصل‌اند. next-themes در اولین بازدید از تم دستگاه پیروی می‌کند. دکمهٔ تم بین روشن و تاریک جابه‌جا می‌شود و انتخاب کاربر در `kaia-theme` ذخیره می‌شود. Lucide آیکون‌ها را فراهم می‌کند. استایل کامپوننت‌ها با utilityهای Tailwind در کنار JSX قرار دارد. فیلترهای محلی صفحهٔ اصلی از سلکتورهای `styles/catalog.css` استفاده می‌کنند.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## کاتالوگ محصولات
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- مسیر `/products` همهٔ نماهای دسته، مجموعه و جست‌وجو را با یک صفحهٔ سروری پوشش می‌دهد. `features/products/catalog/query.ts` قرارداد URL و اندازهٔ صفحهٔ ۸ محصولی را نگه می‌دارد.
+- نمونهٔ URL برابر `/products?category=hoodies&color=black&color=cream&size=L&inStock=1` است. کلیدهای `category`، `collection`، `color` و `size` برای انتخاب چند مقدار تکرار می‌شوند. کلیدهای دیگر `q`، `minPrice`، `maxPrice`، `inStock`، `onSale`، `sort`، `page` و `view` هستند. بازهٔ قیمت بر حسب تومان است. شناسه‌های دامنهٔ تیشرت و کیهان `tees` و `cosmos` هستند.
+- `features/products/catalog/service.ts` ابتدا فیلتر و سپس مرتب‌سازی و صفحه‌بندی می‌کند. در فیلتر رنگ، سایز و موجودی، یک گونه باید همهٔ شرط‌ها را برآورده کند. برای اتصال API، `getProductCatalog` را با درخواست سروری و همان قرارداد خروجی جایگزین کنید.
+- برای افزودن دسته یا مجموعه، شناسه و دادهٔ مربوط را در گزینه‌های دامنه یا `features/collections/data.ts` تعریف کنید و مقدار معتبر Query و بنر را در `query.ts` و `presentation.ts` ثبت کنید. موجودی صفر یک گونه را می‌توان با `unavailableVariants` و ناموجود بودن کل محصول را با `unavailable` در ردیف داده تعریف کرد.
+- سبد، علاقه‌مندی، جست‌وجوی هدر و مشاهدهٔ سریع از داده‌های مشترک استفاده می‌کنند. در بارگذاری اولیه فقط خلاصهٔ موجودی موردنیاز شمارندهٔ هدر ارسال می‌شود. در نسخهٔ ماک، جزئیات محصول هنگام باز شدن اولین پنجرهٔ محصولات از یک بستهٔ جاوااسکریپت جداگانه بارگذاری می‌شود.
+- پس از فعال‌سازی ایندکس در دامنهٔ واقعی، فقط نمای اصلی و نمای یک دسته یا مجموعه در صفحهٔ نخست قابل ایندکس هستند. URLهای جست‌وجو، فیلترشده و صفحه‌های بعد به نزدیک‌ترین نمای اصلی canonical می‌شوند.
 
-## Deploy on Vercel
+## منابع بصری
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [وزیر اصلی نسخهٔ ۳۰.۱.۰](https://www.jsdelivr.com/package/npm/vazir-font) اثر صابر راستی‌کردار با مجوز SIL OFL 1.1. دو وزن WOFF2 و متن مجوز در [assets/fonts](assets/fonts) قرار دارند.
+- عکس‌های کمپین، محصولات، مجموعه‌ها و برند با ImageGen داخلی تولید و به WebP تبدیل شدند. شرح شات‌های تولیدی و برش‌ها در [design/assets.md](design/assets.md) آمده است.
+- تصاویر [design/references](design/references) مرجع ترکیب‌بندی صفحه و جهت هنری عکس‌ها هستند.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## محدودیت‌های نسخهٔ نمایشی
+
+اطلاعات محصول، موجودی، امتیاز، شمار فروش، اندازه و مزیت‌های فروشگاه نمایشی‌اند و پیش از عرضه باید تأیید شوند. خبرنامه اطلاعاتی ارسال نمی‌کند. حساب کاربری، پرداخت، ثبت سفارش و کانال‌های ارتباطی فعلاً به‌صورت پیام نمایشی داخل صفحه در دسترس‌اند. عکس هر محصول رنگ اصلی را نشان می‌دهد و رنگ‌های دیگر در دادهٔ گونه‌ها نمایش داده می‌شوند.
+
+ایندکس‌گذاری پیش‌فرض مسدود است. در زمان انتشار، `KAIA_SITE_URL` را روی نشانی واقعی سایت و `KAIA_ALLOW_INDEXING` را روی `true` قرار دهید. نشانی سایت برای تصویر Open Graph نیز استفاده می‌شود.
+
+## بررسی نسخهٔ تولید صفحهٔ اصلی
+
+Chrome و Playwright چیدمان را در عرض‌های ۳۲۰، ۳۷۵، ۳۹۰، ۴۳۰، ۷۶۸، ۱۰۲۴، ۱۴۴۰ و ۱۹۲۰ پیکسل بررسی کردند. تصاویر کامل مربوط به دسکتاپ ۱۴۴۰ و موبایل ۳۹۰ در [design/qa](design/qa) قرار دارند. اسکن axe برای صفحهٔ اصلی در دو تم و دو اندازه، مشاهدهٔ سریع و سبد موبایل موردی گزارش نکرد.
+
+در سه اجرای شبیه‌سازی موبایل با Lighthouse 12.8.2 روی نسخهٔ تولید محلی، میانهٔ امتیاز پرفورمنس ۹۳ و دسترس‌پذیری ۱۰۰ بود. میانهٔ LCP حدود ۳٫۲۴ ثانیه، CLS صفر و TBT حدود ۱۷ میلی‌ثانیه بود. LCP به هدف ۲٫۵ ثانیه نرسید. INP میدانی در این مرحله اندازه‌گیری نشده است.
+
+## بررسی نسخهٔ تولید کاتالوگ
+
+صفحهٔ کاتالوگ در هشت عرض از ۳۲۰ تا ۱۹۲۰ پیکسل در Chrome بررسی شد. هشت تصویر نسخهٔ تولید در [design/qa/catalog](design/qa/catalog) قرار دارند. اسکن axe در تم روشن و تاریک، دسکتاپ و موبایل، فیلترهای فعال، پنجرهٔ فیلتر، مشاهدهٔ سریع و حالت بدون نتیجه خطایی گزارش نکرد. فهرست و فرم بومی فیلتر موبایل با جاوااسکریپت غیرفعال هم بررسی شدند.
+
+در سه اجرای شبیه‌سازی موبایل با Lighthouse 12.8.2، میانهٔ امتیاز پرفورمنس ۹۳ و دسترس‌پذیری ۱۰۰ بود. میانهٔ LCP حدود ۳٫۱۸ ثانیه، CLS صفر و TBT حدود ۲۱ میلی‌ثانیه بود. LCP به هدف ۲٫۵ ثانیه نرسید.

@@ -1,26 +1,90 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/catalog.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant current (&[aria-current]);
+
+@theme {
+  --breakpoint-wide: 40.0625rem;
+  --animate-dialog-in: dialog-in var(--motion) both;
+  --animate-drawer-in: drawer-in var(--motion) both;
+
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes drawer-in {
+    from { opacity: .7; transform: translateX(-28px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-control: var(--control-border);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-olive: var(--olive);
+  --color-on-olive: var(--on-olive);
+  --color-footer: var(--footer);
+  --color-footer-copy: var(--footer-copy);
+  --color-footer-line: var(--footer-line);
+  --color-paper: var(--paper);
+  --color-image-text: var(--image-text);
+  --color-image-button: var(--image-button);
+  --color-image-button-text: var(--image-button-text);
+  --color-image-accent: var(--image-accent);
+  --color-campaign: var(--campaign-base);
+  --color-campaign-foreground: var(--campaign-foreground);
+  --color-campaign-accent: var(--campaign-accent);
+  --color-campaign-button: var(--campaign-button);
+  --color-campaign-button-foreground: var(--campaign-button-foreground);
+  --font-sans: var(--font-vazir), Arial, sans-serif;
+  --text-heading: var(--text-section);
+  --text-label: var(--text-small);
+  --text-caption: var(--text-caption-size);
+  --text-product: var(--text-card);
+  --text-money: var(--text-price);
+  --radius-panel: var(--radius);
+  --spacing-touch: var(--touch);
+  --spacing-section: var(--section-gap);
+  --spacing-card-gap: var(--grid-gap);
+  --shadow-panel: var(--shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  html { @apply [scrollbar-gutter:stable] has-[dialog[open]]:overflow-hidden; }
+  body { @apply bg-background font-sans text-foreground leading-[1.65] motion-safe:transition-colors motion-safe:duration-180; }
+  h1, h2, h3, strong, legend { @apply font-bold; }
+  h2 { @apply text-heading leading-[1.35]; }
+  button:not(:disabled) { @apply cursor-pointer; }
+  button:disabled { @apply opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-3 outline-ring; }
+  img { @apply object-cover; }
+  [id] { @apply scroll-mbs-4; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility shell {
+  @apply mx-auto w-full max-w-[var(--container)] ps-[max(var(--gutter),env(safe-area-inset-right))] pe-[max(var(--gutter),env(safe-area-inset-left))];
+}
+
+@utility action {
+  @apply inline-flex min-h-[46px] items-center justify-center gap-[9px] whitespace-nowrap rounded-full border border-transparent px-[clamp(13px,1.6vw,24px)] py-2 text-label font-bold;
+  @apply [&:not(:disabled):hover]:opacity-80 motion-safe:transition-colors motion-safe:duration-180;
+}
+
+@utility action-primary {
+  @apply bg-primary text-primary-foreground;
 }
