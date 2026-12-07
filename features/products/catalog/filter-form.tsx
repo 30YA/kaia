@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { Modal } from "@/components/ui/modal";
 import { formatNumber } from "@/lib/format";
 import { catalogHref, catalogPath, catalogQueryEntries, clearCatalogFilters, parseCatalogQuery, type CatalogParams, type CatalogQuery } from "./query";
@@ -17,7 +17,14 @@ interface FilterProps {
 
 const choice = "grid size-touch place-items-center rounded-lg border border-border text-label hover:border-control peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring";
 const checkLabel = "flex min-h-9 cursor-pointer items-center gap-2.5 text-label text-foreground hover:text-accent";
-const checkInput = "size-4 shrink-0 cursor-pointer accent-primary";
+function FilterCheck(props: Pick<InputHTMLAttributes<HTMLInputElement>, "name" | "value" | "defaultChecked">) {
+  return (
+    <span className="relative grid size-[18px] shrink-0 place-items-center">
+      <input type="checkbox" className="peer size-full cursor-pointer appearance-none rounded-sm border border-control bg-background checked:border-primary checked:bg-primary" {...props} />
+      <Check size={13} strokeWidth={2.25} aria-hidden="true" className="pointer-events-none absolute hidden text-primary-foreground peer-checked:block" />
+    </span>
+  );
+}
 
 function FilterSection({ name, expanded = true, children }: { name: string; expanded?: boolean; children: ReactNode }) {
   return (
@@ -57,13 +64,13 @@ function FilterForm({ query, options, formId, pending, onApply, children }: Filt
       {preserved.map(([name, value]) => <input type="hidden" name={name} value={value} key={name} />)}
       <FilterSection name="دسته‌بندی" expanded={!formId || query.category.length > 0}>
         {options.categories.map(({ id, name, count }) => <label className={checkLabel} key={id}>
-          <input className={checkInput} type="checkbox" name="category" value={id} defaultChecked={query.category.includes(id)} />
+          <FilterCheck name="category" value={id} defaultChecked={query.category.includes(id)} />
           {name}<span aria-hidden="true" className="ms-auto text-caption text-muted-foreground">{formatNumber(count)}</span>
         </label>)}
       </FilterSection>
       <FilterSection name="مجموعه" expanded={!formId || query.collection.length > 0}>
         {options.collections.map(({ id, name, count }) => <label className={checkLabel} key={id}>
-          <input className={checkInput} type="checkbox" name="collection" value={id} defaultChecked={query.collection.includes(id)} />
+          <FilterCheck name="collection" value={id} defaultChecked={query.collection.includes(id)} />
           {name}<span aria-hidden="true" className="ms-auto text-caption text-muted-foreground">{formatNumber(count)}</span>
         </label>)}
       </FilterSection>
@@ -72,7 +79,7 @@ function FilterForm({ query, options, formId, pending, onApply, children }: Filt
           {options.colors.map(({ id, name, hex }) => <label className="relative grid size-9 cursor-pointer place-items-center" key={id} title={name}>
             <input className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0" type="checkbox" name="color" value={id} defaultChecked={query.color.includes(id)} />
             <span className="size-6 rounded-full border border-control peer-checked:ring-2 peer-checked:ring-primary peer-checked:ring-offset-2 peer-checked:ring-offset-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-ring" style={{ backgroundColor: hex }} />
-            <Check aria-hidden="true" size={14} className="pointer-events-none absolute hidden text-image-button mix-blend-difference peer-checked:block" />
+            <Check aria-hidden="true" size={14} className="pointer-events-none absolute hidden text-paper mix-blend-difference peer-checked:block" />
             <span className="sr-only">{name}</span>
           </label>)}
         </div>
@@ -86,32 +93,51 @@ function FilterForm({ query, options, formId, pending, onApply, children }: Filt
         </div>
       </FilterSection>
       <FilterSection name="بازه قیمت">
-        <div className="grid grid-cols-2 gap-2 text-caption text-muted-foreground">
-          <PriceField label="از قیمت" name="minPrice" value={query.minPrice} placeholder={options.minPrice} />
-          <PriceField label="تا قیمت" name="maxPrice" value={query.maxPrice} placeholder={options.maxPrice} />
-        </div>
-        <p className="mt-2 text-caption text-muted-foreground">تومان · {formatNumber(options.minPrice)} تا {formatNumber(options.maxPrice)}</p>
+        <PriceRange query={query} options={options} />
       </FilterSection>
       <div role="group" aria-label="موجودی و تخفیف" className="pt-2">
-        <label className={checkLabel}><input className={checkInput} name="inStock" type="checkbox" value="1" defaultChecked={query.inStock} />فقط کالاهای موجود</label>
-        <label className={checkLabel}><input className={checkInput} name="onSale" type="checkbox" value="1" defaultChecked={query.onSale} />فقط تخفیف‌دارها</label>
+        <label className={checkLabel}><FilterCheck name="inStock" value="1" defaultChecked={query.inStock} />فقط کالاهای موجود</label>
+        <label className={checkLabel}><FilterCheck name="onSale" value="1" defaultChecked={query.onSale} />فقط تخفیف‌دارها</label>
       </div>
       {children}
     </form>
   );
 }
 
-function PriceField({ label, name, value, placeholder }: { label: string; name: string; value?: number; placeholder: number }) {
+function PriceRange({ query, options }: Pick<FilterProps, "query" | "options">) {
+  const { minPrice, maxPrice } = options;
   return (
-    <label className="grid min-w-0 gap-1">
-      {label}
-      <input
-        name={name} inputMode="numeric" autoComplete="off" maxLength={24}
-        defaultValue={value === undefined ? undefined : formatNumber(value)}
-        placeholder={formatNumber(placeholder)}
-        className="min-h-touch w-full rounded-lg border border-border bg-background px-2 text-label text-foreground placeholder:text-muted-foreground"
-      />
-    </label>
+    <>
+      <div className="grid grid-cols-2 gap-2 text-caption text-secondary">
+        <PriceField label="از قیمت" name="minPrice" price={query.minPrice} min={minPrice} max={maxPrice} />
+        <PriceField label="تا قیمت" name="maxPrice" price={query.maxPrice} min={minPrice} max={maxPrice} />
+      </div>
+      <p className="mt-2 text-caption text-muted-foreground">تومان · {formatNumber(minPrice)} تا {formatNumber(maxPrice)}</p>
+    </>
+  );
+}
+
+function PriceField({ label, name, price, min, max }: { label: string; name: "minPrice" | "maxPrice"; price?: number; min: number; max: number }) {
+  const [value, setValue] = useState(price === undefined ? "" : formatNumber(price));
+  const placeholder = name === "minPrice" ? min : max;
+  const parsed = parseCatalogQuery({ [name]: value })[name] ?? placeholder;
+  const priceStep = 1000;
+  const clamped = Math.min(max, Math.max(min, parsed));
+  const thumb = min + Math.min(Math.floor((max - min) / priceStep), Math.round((clamped - min) / priceStep)) * priceStep;
+
+  return (
+    <div className="grid min-w-0 gap-1">
+      <label className="grid min-w-0 gap-1">
+        {label}
+        <input name={name} inputMode="numeric" autoComplete="off" maxLength={24} value={value}
+          onChange={(event) => setValue(event.target.value)} placeholder={formatNumber(placeholder)}
+          className="min-h-touch w-full rounded-lg border border-border bg-background px-2 text-label text-foreground placeholder:text-muted-foreground" />
+      </label>
+      {min < max && <input type="range" min={min} max={max} step={priceStep} value={thumb}
+        aria-label={`تنظیم ${label}`} aria-valuetext={`${formatNumber(thumb)} تومان`}
+        className="h-8 w-full min-w-0 cursor-pointer accent-primary [@media(scripting:none)]:hidden"
+        onChange={(event) => setValue(formatNumber(event.target.valueAsNumber))} />}
+    </div>
   );
 }
 

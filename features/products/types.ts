@@ -8,12 +8,15 @@ export interface ProductImage {
   alt: string;
 }
 
+export type ProductPriceData = Pick<Product, "priceToman" | "compareAtPriceToman">;
+
 export interface ProductVariant {
   id: string;
   sku: string;
   size: ProductSize;
   color: ColorId;
   stock: number;
+  price?: ProductPriceData;
 }
 
 export interface Product {
@@ -26,6 +29,12 @@ export interface Product {
   priceToman: number;
   compareAtPriceToman?: number;
   image: ProductImage;
+  gallery?: Partial<Record<ColorId, readonly ProductImage[]>>;
+  detail?: {
+    note?: string;
+    specifications: readonly { label: string; value: string }[];
+    care?: readonly string[];
+  };
   colors: readonly ColorId[];
   sizes: readonly ProductSize[];
   variants: readonly ProductVariant[];

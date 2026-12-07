@@ -1,5 +1,5 @@
 import { catalogHref } from "../products/catalog/query";
-import { Leaf, Layers3, ShieldCheck, Truck } from "lucide-react";
+import { Leaf, Layers3, ShieldCheck, Truck, Shirt, Tag, Sparkles } from "lucide-react";
 
 export const benefits = [
   { icon: Leaf, title: "کیفیت ممتاز", description: "پارچه نرم و بادوام" },
@@ -9,10 +9,10 @@ export const benefits = [
 ];
 
 export const categoryTiles = [
-  { id: "tees", href: catalogHref({ category: ["tees"] }), label: "تیشرت‌ها", image: "/images/products/mountain.webp" },
-  { id: "hoodies", href: catalogHref({ category: ["hoodies"] }), label: "هودی‌ها", image: "/images/products/forest.webp" },
-  { id: "new", href: catalogHref({ sort: "newest" }), label: "تازه‌ها", image: "/images/brand/ridge.webp" },
-  { id: "best", href: catalogHref({ sort: "best-selling" }), label: "پرفروش‌ها", image: "/images/brand/label.webp" },
+  { id: "tees", href: catalogHref({ category: ["tees"] }), label: "تیشرت‌ها", image: "/images/brand/v2/layers.webp", icon: Shirt },
+  { id: "hoodies", href: catalogHref({ category: ["hoodies"] }), label: "هودی‌ها", image: "/images/brand/hoodie.webp", icon: Layers3 },
+  { id: "new", href: catalogHref({ sort: "newest" }), label: "تازه‌ها", image: "/images/brand/v2/alpine.webp", icon: Sparkles },
+  { id: "best", href: catalogHref({ sort: "best-selling" }), label: "پرفروش‌ها", image: "/images/brand/v2/stitch.webp", icon: Tag },
 ];
 
 export const brandValues = [

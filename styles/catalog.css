@@ -1,5 +1,5 @@
 /* Fragment filters also work before hydration and with JavaScript disabled. */
-.catalog:not(:has(.filter-anchor:target)) [data-groups]:not([data-groups~="products"]),
+.catalog:not(:has(.filter-anchor:target)) [data-groups]:not([data-groups~="landing"]),
 .catalog:has(#products:target) [data-groups]:not([data-groups~="products"]),
 .catalog:has(#best:target) [data-groups]:not([data-groups~="best"]),
 .catalog:has(#new:target) [data-groups]:not([data-groups~="new"]),

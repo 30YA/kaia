@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "کایا",
     type: "website",
     locale: "fa_IR",
-    ...(siteUrl ? { images: [{ url: "/images/hero/campaign.webp", alt: "تی‌شرت کایا با چاپ کوهستان و خورشید" }] } : {}),
+    ...(siteUrl ? { images: [{ url: "/images/hero/v2/campaign-1440.webp", alt: "هودی مشکی کایا در کوهستان" }] } : {}),
   },
 };
 
@@ -43,10 +43,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="fa" dir="rtl" className={vazir.variable} suppressHydrationWarning>
-      <body>
+      <body className="max-lg:has-[[data-product-detail]]:pb-[calc(4rem+env(safe-area-inset-bottom))]">
         <Providers>
           <ShopProvider>
-            <a className="fixed start-2 top-2 z-20 -translate-y-[150%] rounded-panel bg-primary px-5 py-2.5 text-primary-foreground focus:translate-y-0" href="#content">پرش به محتوای اصلی</a>
+            <a className="fixed start-2 top-2 z-[var(--layer-notice)] -translate-y-[150%] rounded-panel bg-primary px-5 py-2.5 text-primary-foreground focus:translate-y-0" href="#content">پرش به محتوای اصلی</a>
             <Header inventory={inventory} />
             <main id="content" tabIndex={-1}>{children}</main>
             <Footer />

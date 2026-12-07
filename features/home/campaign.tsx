@@ -1,42 +1,55 @@
-import { catalogPath } from "../products/catalog/query";
 import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import { ArrowLink } from "@/components/ui/primitives";
+import { BrandMark } from "@/components/ui/brand";
+import { catalogHref } from "../products/catalog/query";
 import { benefits } from "./content";
 
 export function Campaign() {
   return (
-    <>
-      <section className="shell max-wide:px-0 wide:pt-4" aria-labelledby="campaign-title">
-        <div className="relative isolate grid grid-cols-1 items-center overflow-clip bg-campaign wide:flex wide:min-h-[clamp(350px,34vw,514px)] wide:rounded-panel">
-          <picture className="relative block aspect-[1.43] overflow-clip wide:absolute wide:inset-0 wide:-z-20 wide:aspect-auto">
-            <source media="(max-width: 640px)" srcSet="/images/hero/campaign-mobile-480.webp 480w, /images/hero/campaign-mobile.webp 800w" sizes="100vw" />
-            <Image className="object-[50%_45%] wide:object-[46%_45%]" src="/images/hero/campaign.webp" alt="مدلی با تیشرت کرم کایا و چاپ کوهستان و خورشید" fill sizes="(max-width: 1440px) 96vw, 1360px" loading="eager" fetchPriority="high" />
-          </picture>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 hidden wide:block [background-image:var(--campaign-gradient)]"
-          />
-          <div className="relative bg-muted ps-[max(var(--gutter),env(safe-area-inset-right))] pe-[max(var(--gutter),env(safe-area-inset-left))] pt-6 pb-[26px] text-foreground before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:hidden before:h-[clamp(96px,39vw,180px)] before:[background-image:var(--campaign-mobile-gradient)] dark:max-wide:before:block wide:max-w-[65%] wide:bg-transparent wide:p-[clamp(28px,5.4vw,80px)] wide:text-campaign-foreground">
-            <p className="mb-2 flex items-center gap-[9px] text-label font-bold text-accent wide:mb-3 wide:text-campaign-accent"><span className="h-px w-6 bg-current" />کالکشن تازه کایا</p>
-            <h1 id="campaign-title" className="mb-2 text-[clamp(2.25rem,9.5vw,3.4rem)] leading-[1.2] wide:mb-3 wide:text-[length:var(--text-hero)]">هنر را زندگی کن.</h1>
-            <p className="text-[clamp(.95rem,1.4vw,1.22rem)] leading-[1.75]">تیشرت‌ها و هودی‌هایی با طراحی اختصاصی،<br className="max-wide:hidden" /> برای هر روز و هر داستان.</p>
-            <div className="mt-4 flex flex-wrap gap-2.5 wide:mt-6">
-              <ArrowLink href={catalogPath} className="action action-primary wide:bg-campaign-button wide:text-campaign-button-foreground">مشاهده محصولات</ArrowLink>
-              <a className="action border-current" href="#collections">کشف مجموعه‌ها</a>
-            </div>
+    <section className="relative isolate overflow-hidden bg-campaign text-campaign-foreground" aria-labelledby="campaign-title">
+      <picture className="relative block h-[clamp(280px,80vw,400px)] overflow-hidden wide:absolute wide:inset-0 wide:-z-20 wide:h-auto">
+        <source media="(max-width: 640px)" type="image/avif" sizes="100vw"
+          srcSet="/images/hero/v2/campaign-mobile-480.avif 480w, /images/hero/v2/campaign-mobile-800.avif 800w" />
+        <source media="(max-width: 640px)" sizes="100vw"
+          srcSet="/images/hero/v2/campaign-mobile-480.webp 480w, /images/hero/v2/campaign-mobile-800.webp 800w" />
+        <source sizes="100vw" srcSet="/images/hero/v2/campaign-960.webp 960w, /images/hero/v2/campaign-1440.webp 1440w, /images/hero/v2/campaign-1920.webp 1920w" />
+        <Image src="/images/hero/v2/campaign-1440.webp" fill unoptimized loading="eager" fetchPriority="high"
+          className="object-[50%_14%] wide:object-[36%_48%] xl:object-center"
+          alt="مدلی با هودی مشکی کایا، رو به قله‌ای برفی در میان ابرهای کوهستان" />
+      </picture>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden wide:block [background-image:var(--campaign-gradient)]" />
+      <div className="shell flex wide:min-h-[clamp(380px,37vw,570px)] wide:items-center">
+        <div className="relative w-full pt-1 pb-8 before:pointer-events-none before:absolute before:inset-x-[calc(-1*var(--gutter))] before:bottom-full before:h-[120px] before:[background-image:var(--campaign-mobile-gradient)] wide:max-w-[52%] wide:py-12 wide:before:hidden">
+          <BrandMark className="mb-3 w-14 text-campaign-accent wide:mb-5 wide:w-[72px]" />
+          <h1 id="campaign-title" className="text-[clamp(2.05rem,8vw,3rem)] leading-[1.24] wide:text-[length:var(--text-hero)] wide:leading-[1.2]">
+            بیشتر از لباس،<br />یک <span className="text-campaign-accent">هویت.</span>
+          </h1>
+          <p className="mt-3 max-w-[43ch] text-label leading-[1.9] text-footer-copy wide:mt-5 wide:text-base">
+            کایا، الهام‌گرفته از کوه؛ ترکیبی از سادگی، کیفیت و سبک زندگی آزاد.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-2 wide:mt-7 wide:gap-3">
+            <ArrowLink href={catalogHref({ sort: "newest" })} className="action bg-campaign-button text-campaign-button-foreground hover:bg-image-accent">مشاهده مجموعه جدید</ArrowLink>
+            <a href="#about" className="action border-footer-line hover:border-campaign-accent">داستان کایا</a>
           </div>
         </div>
-      </section>
-      <section className="shell" aria-label="مزیت‌های خرید از کایا">
-        <ul className="grid grid-cols-2 border-b border-border py-2 wide:grid-cols-4 wide:py-[18px]">
-          {benefits.map(({ icon: Icon, title, description }) => (
-            <li key={title} className="flex items-center gap-2.5 border-border px-2 py-[9px] max-wide:even:border-s max-wide:[&:nth-child(n+3)]:border-t wide:justify-center wide:gap-3.5 wide:px-3 wide:py-1.5 wide:[&+li]:border-s">
-              <Icon className="shrink-0 max-wide:w-[23px]" size={28} strokeWidth={1.45} aria-hidden="true" />
-              <div><strong className="block text-label">{title}</strong><p className="text-caption text-muted-foreground">{description}</p></div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+      </div>
+      <a href="#categories" aria-label="رفتن به دسته‌بندی محصولات" className="absolute start-1/2 bottom-4 hidden size-touch translate-x-1/2 place-items-center rounded-full border border-footer-line text-campaign-accent hover:border-campaign-accent lg:grid"><ArrowDown size={17} aria-hidden="true" /></a>
+    </section>
+  );
+}
+
+export function TrustBenefits() {
+  return (
+    <section className="shell mt-section" aria-label="مزیت‌های خرید از کایا">
+      <ul className="grid grid-cols-2 border-y border-border py-3 wide:grid-cols-4 wide:py-5">
+        {benefits.map(({ icon: Icon, title, description }) => (
+          <li key={title} className="flex items-center gap-2 border-border px-2 py-2.5 max-wide:even:border-s max-wide:[&:nth-child(n+3)]:border-t wide:justify-center wide:gap-3.5 wide:[&+li]:border-s">
+            <Icon className="shrink-0 text-accent max-wide:w-[23px]" size={27} strokeWidth={1.4} aria-hidden="true" />
+            <div><strong className="block text-label">{title}</strong><p className="text-caption text-muted-foreground">{description}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

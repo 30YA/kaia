@@ -16,7 +16,7 @@ interface CatalogBanner {
 const storeBanner: CatalogBanner = {
   title: "فروشگاه کایا",
   description: "طرح‌های اختصاصی، برای هر روز و هر داستان.",
-  image: { src: "/images/hero/campaign.webp", alt: "مدل با تیشرت کرم کایا و طرح کوهستان و خورشید" },
+  image: { src: "/images/brand/v2/alpine.webp", alt: "قلهٔ برفی در میان ابرهای کوهستان" },
   metadataTitle: "فروشگاه کایا | تیشرت و هودی با طراحی اختصاصی",
   panoramic: true,
 };
@@ -32,7 +32,7 @@ const categoryBanners: Record<CategoryId, CatalogBanner> = {
   hoodies: {
     title: "مجموعه هودی‌ها",
     description: "راحتی روزمره، با طراحی‌هایی متفاوت و ماندگار.",
-    image: { src: "/images/products/botanical.webp", alt: "هودی استخوانی کایا با چاپ گیاه‌شناسی" },
+    image: { src: "/images/products/v2/botanical.webp", alt: "هودی استخوانی کایا با چاپ گیاه‌شناسی" },
     label: "هودی‌ها",
     metadataTitle: "هودی‌های اختصاصی و مینیمال | کایا",
   },

@@ -1,20 +1,24 @@
 import { Truck } from "lucide-react";
-import { Logo } from "@/components/ui/primitives";
+import { Logo } from "@/components/ui/brand";
 import { site } from "@/config/site";
 import type { ShopInventory } from "@/features/products/service";
 import { HeaderNavigation } from "./header-navigation";
 import { HeaderActions, MobileMenuButton } from "./header-actions";
 
 export function Header({ inventory }: { inventory: ShopInventory }) {
-  return <header id="top">
-    <div className="flex min-h-[34px] items-center justify-center gap-2 bg-olive px-[var(--gutter)] py-1 text-caption text-on-olive"><Truck size={15} aria-hidden="true" />{site.announcement}</div>
-    <div className="border-b border-border">
-      <div className="shell grid min-h-16 grid-cols-[auto_1fr_auto] items-center gap-x-2 wide:grid-cols-[1fr_auto_1fr] lg:min-h-[74px] lg:grid-cols-[auto_1fr_auto] lg:gap-x-[clamp(14px,3vw,48px)]">
-        <MobileMenuButton />
-        <Logo className="col-start-2 max-wide:justify-self-start max-wide:text-[2.4rem] lg:col-start-auto" />
-        <HeaderNavigation />
-        <HeaderActions inventory={inventory} />
+  return (
+    <>
+      <div id="top" role="region" aria-label="اطلاعیه فروشگاه" className="flex min-h-7 items-center justify-center gap-2 border-b border-border bg-muted px-[var(--gutter)] py-1 text-caption text-secondary">
+        <Truck size={14} aria-hidden="true" />{site.announcement}
       </div>
-    </div>
-  </header>;
+      <header className="sticky top-0 z-[var(--layer-header)] border-b border-border bg-background" aria-label="سربرگ فروشگاه کایا">
+        <div className="shell grid min-h-16 grid-cols-[1fr_auto_1fr] items-center gap-x-1 lg:min-h-[70px] lg:grid-cols-[1fr_auto_1fr] lg:gap-x-5">
+          <MobileMenuButton />
+          <Logo className="col-start-2 justify-self-center lg:col-start-1 lg:justify-self-start" />
+          <HeaderNavigation />
+          <HeaderActions inventory={inventory} />
+        </div>
+      </header>
+    </>
+  );
 }

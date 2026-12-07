@@ -17,3 +17,25 @@ export function getShopInventory() {
 }
 
 export type ShopInventory = ReturnType<typeof getShopInventory>;
+
+export function getProductBySlug(slug: string) {
+  return productData.find((product) => product.slug === slug);
+}
+
+export function getProductsByIds(ids: readonly string[]) {
+  return [...new Set(ids)].flatMap((id) => {
+    const product = productData.find((entry) => entry.id === id);
+    return product ? [product] : [];
+  });
+}
+
+export function getRelatedProducts(product: (typeof productData)[number], limit = 4) {
+  const sharedCollections = (entry: typeof product) =>
+    entry.collectionIds.filter((id) => product.collectionIds.includes(id)).length;
+  return productData
+    .filter((entry) => entry.id !== product.id && (sharedCollections(entry) || entry.categoryId === product.categoryId || entry.colors.some((color) => product.colors.includes(color))))
+    .sort((a, b) => sharedCollections(b) - sharedCollections(a)
+      || Number(b.categoryId === product.categoryId) - Number(a.categoryId === product.categoryId)
+      || a.slug.localeCompare(b.slug))
+    .slice(0, limit);
+}

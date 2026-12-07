@@ -2,7 +2,7 @@
 @import "../styles/tokens.css";
 @import "../styles/catalog.css";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where(:root:not([data-theme]) *, [data-theme="dark"], [data-theme="dark"] *));
 @custom-variant current (&[aria-current]);
 
 @theme {
@@ -25,9 +25,12 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-hover: var(--surface-hover);
+  --color-secondary: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-border: var(--border);
   --color-control: var(--control-border);
@@ -73,7 +76,7 @@
   button:disabled { @apply opacity-50; }
   :focus-visible { @apply outline-2 outline-offset-3 outline-ring; }
   img { @apply object-cover; }
-  [id] { @apply scroll-mbs-4; }
+  [id] { @apply scroll-mbs-20; }
 }
 
 @utility shell {
@@ -81,10 +84,10 @@
 }
 
 @utility action {
-  @apply inline-flex min-h-[46px] items-center justify-center gap-[9px] whitespace-nowrap rounded-full border border-transparent px-[clamp(13px,1.6vw,24px)] py-2 text-label font-bold;
-  @apply [&:not(:disabled):hover]:opacity-80 motion-safe:transition-colors motion-safe:duration-180;
+  @apply inline-flex min-h-[46px] items-center justify-center gap-[9px] whitespace-nowrap rounded-lg border border-transparent px-[clamp(13px,1.6vw,24px)] py-2 text-label font-bold;
+  @apply motion-safe:transition-colors motion-safe:duration-180;
 }
 
 @utility action-primary {
-  @apply bg-primary text-primary-foreground;
+  @apply bg-primary text-primary-foreground hover:bg-primary-hover;
 }

@@ -21,7 +21,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Keep storefront copy, accessibility labels and metadata in Persian. Use native RTL, CSS logical properties and Persian number formatting. Keep the original local Vazir font.
 - Keep product, collection, cart, wishlist, search and theme concerns in their feature modules. Access mock data through server-side service functions and store money as numbers in toman.
 - Start with Server Components. Scope Client Components and persistent state to the interactions that need them.
-- Use semantic tokens in `styles/tokens.css` and preserve the visual identity established by `design/references/`. Change art direction only with a design reference.
+- Use semantic tokens in `styles/tokens.css` and follow KAIA Visual Identity V2 in `design/references/v2/`. Earlier references document existing functionality. Change art direction only with a design reference.
+- KAIA is cinematic, premium, and minimal. Dark is the first-visit theme, champagne is its signature accent, and light and system preferences remain available.
+- Use the shared geometric uppercase KAIA wordmark and mountain mark. Favor locally hosted mountain and nature editorial photography and keep the interface mobile-first.
+- Extend the existing shared components rather than introducing a parallel design system. Follow [the design-system guide](docs/design-system.md) for new pages.
 - Optimize local images with correctly sized sources and reserve dimensions. Preserve keyboard access, visible focus, contrast and reduced-motion behavior in both themes.
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`, then verify changed UI in a browser at mobile and desktop widths.
 - Treat `/products` query parameters as the source of truth for catalog state. Keep catalog filtering, sorting and pagination server-side.

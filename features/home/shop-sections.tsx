@@ -1,27 +1,32 @@
-import Link from "next/link";
-import { catalogHref, catalogPath } from "../products/catalog/query";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ArrowLink } from "@/components/ui/primitives";
+import { BrandMark } from "@/components/ui/brand";
 import { getCategories } from "@/features/products/service";
 import { ProductCard } from "@/features/products/product-card";
 import type { Collection, Product } from "@/features/products/types";
+import { catalogHref, catalogPath } from "../products/catalog/query";
 import { categoryTiles } from "./content";
 import { CatalogFilters } from "./catalog-filters";
 
-const imageTile = "group relative isolate grid w-full items-end overflow-clip rounded-panel bg-muted text-image-text after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(to_top,var(--image-shade),transparent_82%)]";
+const imageTile = "group relative isolate grid w-full items-end overflow-clip rounded-panel border border-footer-line bg-campaign text-image-text after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:bg-[linear-gradient(to_top,var(--image-shade),transparent_85%)]";
 const tilePhoto = "-z-20 motion-safe:transition-transform motion-safe:duration-[230ms] motion-safe:group-hover:scale-[1.035]";
-const sectionHeading = "flex items-center justify-between gap-3";
+const featuredOrder = ["forest", "wave", "alpine", "orbit"];
 
 export function Categories() {
   return (
-    <section className="shell mt-[clamp(26px,3vw,42px)]" aria-labelledby="category-title">
-      <div className={`${sectionHeading} mb-4`}><h2 id="category-title">خرید بر اساس دسته‌بندی</h2></div>
-      <div className="grid grid-cols-2 gap-card-gap wide:grid-cols-4">
-        {categoryTiles.map(({ id, href, label, image }) => (
-          <Link key={id} href={href} prefetch={false} className={`${imageTile} min-h-28 aspect-[1.37] p-[clamp(12px,1.45vw,22px)] wide:aspect-[1.85]`}>
-            <Image className={`${tilePhoto} ${id === "new" ? "object-[center_35%]" : "object-[center_38%]"}`} src={image} alt="" fill sizes="(max-width: 640px) 47vw, (max-width: 1440px) 24vw, 320px" />
-            <div><h3 className="text-[clamp(1rem,1.65vw,1.5rem)]">{label}</h3><span className="inline-flex items-center gap-1.5 text-caption">مشاهده <ArrowLeft size={15} aria-hidden="true" /></span></div>
+    <section id="categories" className="shell mt-4 wide:mt-5" aria-labelledby="category-title">
+      <h2 id="category-title" className="mb-3 text-base wide:sr-only">دسته‌بندی محصولات</h2>
+      <div className="grid grid-cols-2 gap-2.5 wide:grid-cols-4 wide:gap-card-gap">
+        {categoryTiles.map(({ id, href, label, image, icon: Icon }) => (
+          <Link key={id} href={href} prefetch={false}
+            className={`${imageTile} min-h-[96px] px-3 py-3 hover:border-campaign-accent wide:min-h-[108px] wide:px-4`}>
+            <Image className={`${tilePhoto} object-[center_45%]`} src={image} alt="" fill sizes="(max-width: 640px) 48vw, 340px" />
+            <div className="flex items-end justify-between gap-2">
+              <div><Icon size={20} strokeWidth={1.4} aria-hidden="true" className="mb-1.5 text-campaign-accent" /><h3 className="text-label wide:text-base">{label}</h3></div>
+              <ArrowLeft size={17} aria-hidden="true" className="mb-0.5 shrink-0 text-campaign-accent" />
+            </div>
           </Link>
         ))}
       </div>
@@ -32,23 +37,31 @@ export function Categories() {
 export function Collections({ collections }: { collections: readonly Collection[] }) {
   return (
     <section id="collections" className="shell mt-section" aria-labelledby="collection-title">
-      <div className={`${sectionHeading} mb-4`}>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-3">
         <h2 id="collection-title">مجموعه‌های کایا</h2>
         <ArrowLink href={catalogPath}>مشاهده همه محصولات</ArrowLink>
       </div>
-      <div className="grid grid-cols-2 gap-card-gap wide:grid-cols-3">
-        {collections.map(({ id, name, description, image }) => (
-          <Link key={id} href={catalogHref({ collection: [id] })} prefetch={false} className={`${imageTile} aspect-[1.65] min-h-[148px] max-wide:last:col-span-full max-wide:last:aspect-[2.25] wide:min-h-[175px]`}>
-            <Image className={`${tilePhoto} object-[center_35%]`} src={image.src} alt={image.alt} fill sizes={id === "cosmos" ? "(max-width: 640px) calc(100vw - 32px), (max-width: 1440px) 31vw, 430px" : "(max-width: 640px) calc(50vw - 22px), (max-width: 1440px) 31vw, 430px"} />
-            <div className="flex flex-col gap-1.5 p-[clamp(14px,1.8vw,26px)] wide:flex-row wide:items-end wide:justify-between wide:gap-2.5"><div><h3 className="mb-[3px] text-[clamp(1.1rem,1.85vw,1.7rem)]">{name}</h3><p className="text-caption">{description}</p></div><span className="grid size-[30px] shrink-0 place-items-center self-end rounded-full border border-current group-hover:bg-image-button group-hover:text-image-button-text wide:size-10"><ArrowLeft size={19} aria-hidden="true" /></span></div>
-          </Link>
-        ))}
+      <div className="grid gap-3 wide:grid-cols-2 wide:gap-card-gap">
+        {collections.map(({ id, name, description, image }) => {
+          const main = id === "nature";
+          return <Link key={id} href={catalogHref({ collection: [id] })} prefetch={false}
+            className={`${imageTile} ${main ? "min-h-64 wide:col-span-2 wide:min-h-[310px]" : "min-h-48 wide:min-h-60"} hover:border-campaign-accent`}>
+            <Image className={`${tilePhoto} ${main ? "object-[center_46%]" : "object-[center_35%]"}`}
+              src={main ? "/images/brand/v2/alpine.webp" : image.src}
+              alt={main ? "قله‌ای برفی در میان مه و درختان پاییزی" : image.alt} fill
+              sizes={main ? "(max-width: 1440px) 96vw, 1336px" : "(max-width: 640px) 94vw, 670px"} />
+            <div className="flex flex-wrap items-end justify-between gap-4 p-5 wide:p-7">
+              <div><h3 className="text-heading">{name}</h3><p className="mt-1 text-label text-footer-copy">{description}</p></div>
+              <span className="inline-flex min-h-touch items-center gap-2 rounded-lg bg-campaign-button px-4 text-label font-bold text-campaign-button-foreground">
+                مشاهده مجموعه<ArrowLeft size={17} aria-hidden="true" />
+              </span>
+            </div>
+          </Link>;
+        })}
       </div>
     </section>
   );
 }
-
-const featuredOrder = ["forest", "wave", "alpine", "orbit"];
 
 export function Catalog({ products, collections }: { products: readonly Product[]; collections: readonly Collection[] }) {
   const filters = [
@@ -59,24 +72,47 @@ export function Catalog({ products, collections }: { products: readonly Product[
     ...collections.map(({ id, name }) => ({ id, name, href: catalogHref({ collection: [id] }) })),
     { id: "all", name: "همه محصولات", href: catalogPath },
   ];
+  const byDate = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const latest = new Set(byDate.filter((product) => product.isNew).slice(0, 4).map(({ id }) => id));
   const arranged = [
-    ...featuredOrder.flatMap((id) => products.filter((product) => product.id === id)),
-    ...products.filter(({ id }) => !featuredOrder.includes(id)).sort((first, second) => second.createdAt.localeCompare(first.createdAt)),
+    ...byDate.filter(({ id }) => latest.has(id)),
+    ...featuredOrder.flatMap((id) => products.filter((product) => product.id === id && !latest.has(id))),
+    ...byDate.filter(({ id }) => !featuredOrder.includes(id) && !latest.has(id)),
   ];
 
   return (
-    <section className="shell catalog relative mt-section" aria-labelledby="catalog-title">
+    <section className="shell catalog relative mt-8 wide:mt-10" aria-labelledby="catalog-title">
       {filters.map(({ id }) => <span className="filter-anchor pointer-events-none absolute top-0" id={id} key={id} aria-hidden="true" />)}
-      <div className={`${sectionHeading} mb-2.5`}>
-        <h2 id="catalog-title">محصولات کایا</h2>
-        <ArrowLink href={catalogPath}>مشاهده همه محصولات</ArrowLink>
+      <div className="grid gap-5 lg:grid-cols-[minmax(175px,1fr)_minmax(0,4fr)] lg:items-start xl:gap-8">
+        <div className="lg:pt-3">
+          <span className="inline-flex min-h-7 items-center rounded-md bg-muted px-2.5 text-caption font-bold text-accent">تازه‌ترین‌ها</span>
+          <h2 id="catalog-title" className="mt-2 lg:mt-3">محصولات جدید کایا</h2>
+          <p className="mt-2 max-w-[30ch] text-label leading-[1.8] text-muted-foreground">انتخاب‌هایی تازه، با طراحی مینیمال و الهام‌گرفته از طبیعت.</p>
+          <ArrowLink href={catalogPath} className="action mt-3 border-control hover:border-accent lg:mt-6">مشاهده همه محصولات</ArrowLink>
+        </div>
+        <div className="product-grid grid min-w-0 grid-cols-2 gap-card-gap md:grid-cols-4">
+          {arranged.map((product) => <div key={product.id} data-groups={[
+            product.categoryId, ...product.collectionIds, latest.has(product.id) && "landing",
+            product.isFeatured && "products", product.isBestSeller && "best", product.isNew && "new",
+          ].filter(Boolean).join(" ")}><ProductCard product={product} /></div>)}
+        </div>
       </div>
       <CatalogFilters filters={filters} />
-      <div className="product-grid grid grid-cols-2 gap-card-gap wide:grid-cols-3 lg:grid-cols-4">
-        {arranged.map((product) => <div key={product.id} data-groups={[
-          product.categoryId, ...product.collectionIds,
-          product.isFeatured && "products", product.isBestSeller && "best", product.isNew && "new",
-        ].filter(Boolean).join(" ")}><ProductCard product={product} /></div>)}
+    </section>
+  );
+}
+
+export function BestSellers({ products }: { products: readonly Product[] }) {
+  const best = [...products].filter(({ isBestSeller }) => isBestSeller).sort((a, b) => b.salesCount - a.salesCount).slice(0, 4);
+
+  return (
+    <section className="shell mt-section" aria-labelledby="best-sellers-title">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-3">
+        <h2 id="best-sellers-title" className="flex items-center gap-2"><BrandMark className="hidden w-9 text-accent wide:block" />پرفروش‌ترین‌ها</h2>
+        <ArrowLink href={catalogHref({ sort: "best-selling" })}>مشاهده همه پرفروش‌ها</ArrowLink>
+      </div>
+      <div className="grid grid-cols-2 gap-card-gap md:grid-cols-4">
+        {best.map((product) => <ProductCard key={product.id} product={product} />)}
       </div>
     </section>
   );

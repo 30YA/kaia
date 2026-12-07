@@ -2,7 +2,7 @@ import Link from "next/link";
 import { catalogHref, catalogPath } from "@/features/products/catalog/query";
 import { ArrowLeft, Camera, Mail, Send } from "lucide-react";
 import { homeSection } from "@/config/site";
-import { Logo } from "@/components/ui/primitives";
+import { BrandMark, Logo } from "@/components/ui/brand";
 import { PanelTrigger } from "@/features/products/panel-trigger";
 import { formatNumber } from "@/lib/format";
 
@@ -10,11 +10,12 @@ const footerLinks = "flex flex-col items-start gap-1 text-label text-footer-copy
 
 export function Footer() {
   return (
-    <footer className="bg-footer text-paper [&_:focus-visible]:outline-paper">
+    <footer className="relative isolate mt-section overflow-hidden border-t border-footer-line bg-footer text-paper [&_:focus-visible]:outline-paper">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 -z-10 w-[min(74%,640px)] bg-[url(/images/brand/v2/contours.svg)] bg-size-[100%_auto] bg-right-bottom bg-no-repeat opacity-20" />
       <div className="shell grid grid-cols-2 gap-x-3.5 gap-y-5 pt-[30px] pb-8 wide:grid-cols-[1.5fr_repeat(3,minmax(0,1fr))] wide:gap-8 wide:pt-10">
         <div>
-          <Logo />
-          <p className="my-2 text-label text-footer-copy">تیشرت‌ها و هودی‌هایی با طراحی اختصاصی.<br />هنر برای پوشیدن، هر روز.</p>
+          <div className="flex flex-wrap items-center gap-x-3"><Logo /><BrandMark className="hidden w-12 text-campaign-accent wide:block" /></div>
+          <p className="my-2 max-w-[25ch] text-label text-footer-copy">بیشتر از یک لباس، یک هویت.</p>
           <div className="flex gap-1 [&>button:hover]:bg-footer-line">
             <PanelTrigger label="اینستاگرام کایا" icon view={{ kind: "help", topic: "social" }}><Camera size={19} aria-hidden="true" /></PanelTrigger>
             <PanelTrigger label="تلگرام کایا" icon view={{ kind: "help", topic: "social" }}><Send size={18} aria-hidden="true" /></PanelTrigger>
@@ -28,6 +29,7 @@ export function Footer() {
           <Link href={catalogHref({ category: ["tees"] })} prefetch={false}>تیشرت‌ها</Link>
           <Link href={catalogHref({ category: ["hoodies"] })} prefetch={false}>هودی‌ها</Link>
           <a href={homeSection("collections")}>مجموعه‌ها</a>
+          <a href={homeSection("newsletter-title")}>خبرنامه</a>
         </div>
         <div className={footerLinks}>
           <h2>راهنمای خرید</h2>

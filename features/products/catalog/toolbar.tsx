@@ -18,7 +18,7 @@ export function CatalogToolbar({ query, total, activeCount, options }: {
   const fields = catalogQueryEntries({ ...query, sort: "default", page: 1 });
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border pb-3 wide:gap-x-5">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-panel border border-border bg-surface px-2.5 py-2 wide:gap-x-5 wide:px-3.5">
       <MobileFilters query={query} options={options} activeCount={activeCount} />
       <p className="order-last w-full text-label text-muted-foreground wide:order-none wide:w-auto" role="status" aria-atomic="true">
         {pending ? "در حال به‌روزرسانی…" : <><strong className="text-foreground">{formatNumber(total)}</strong> محصول</>}
@@ -49,7 +49,7 @@ export function CatalogToolbar({ query, total, activeCount, options }: {
 
 function ViewLink({ query, view, label, children }: { query: CatalogQuery; view: CatalogQuery["view"]; label: string; children: React.ReactNode }) {
   return <Link href={catalogHref({ ...query, view })} aria-label={label} aria-current={query.view === view ? "true" : undefined} title={label}
-    prefetch={false} scroll={false} className="grid size-touch place-items-center rounded-lg text-muted-foreground hover:text-foreground current:bg-muted current:text-foreground">
+    prefetch={false} scroll={false} className="grid size-touch place-items-center rounded-lg text-muted-foreground hover:text-foreground current:bg-muted current:text-accent">
     {children}
   </Link>;
 }

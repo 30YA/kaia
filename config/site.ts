@@ -13,11 +13,11 @@ export function homeSection(id: string) {
 
 export const navigation = [
   { label: "خانه", href: homeSection("top") },
-  { label: "فروشگاه", href: catalogPath },
+  { label: "محصولات", href: catalogPath },
   { label: "تیشرت‌ها", href: catalogHref({ category: ["tees"] }) },
   { label: "هودی‌ها", href: catalogHref({ category: ["hoodies"] }) },
   { label: "مجموعه‌ها", href: homeSection("collections") },
-  { label: "درباره ما", href: homeSection("about") },
+  { label: "درباره کایا", href: homeSection("about") },
 ];
 
 export const helpContent = {
@@ -27,7 +27,7 @@ export const helpContent = {
   faq: { title: "سوالات متداول", body: "در این نسخه می‌توانید محصولات را بررسی و به سبد اضافه کنید. سبد در مرورگر شما ذخیره می‌شود و سفارش یا پرداختی انجام نمی‌شود." },
   contact: { title: "ارتباط با ما", body: "راه‌های رسمی ارتباط با کایا هنگام راه‌اندازی فروشگاه منتشر می‌شوند." },
   social: { title: "شبکه‌های اجتماعی", body: "نشانی شبکه‌های اجتماعی کایا هنگام راه‌اندازی فروشگاه منتشر می‌شود." },
-  policy: { title: "قوانین و حریم خصوصی", body: "تم، سبد خرید و علاقه‌مندی‌ها در مرورگر شما ذخیره می‌شوند. فرم نمایشی خبرنامه ایمیلی را ذخیره یا ارسال نمی‌کند." },
+  policy: { title: "قوانین و حریم خصوصی", body: "تم، سبد خرید، علاقه‌مندی‌ها و شناسهٔ محصولاتی که دیده‌ای در مرورگر شما ذخیره می‌شوند. فرم نمایشی خبرنامه ایمیلی را ذخیره یا ارسال نمی‌کند." },
 };
 
 export type HelpTopic = keyof typeof helpContent;

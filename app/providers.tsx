@@ -4,5 +4,5 @@ import type { ReactNode } from "react";
 import { ThemeProvider } from "next-themes";
 
 export function Providers({ children }: { children: ReactNode }) {
-  return <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem storageKey="kaia-theme" disableTransitionOnChange>{children}</ThemeProvider>;
+  return <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem storageKey="kaia-theme" disableTransitionOnChange>{children}</ThemeProvider>;
 }

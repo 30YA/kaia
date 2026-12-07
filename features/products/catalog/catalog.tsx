@@ -28,15 +28,15 @@ export function ProductCatalog({ query, result }: { query: CatalogQuery; result:
           <section id="catalog-results" className="min-w-0" aria-labelledby="catalog-results-title" tabIndex={-1}>
             <h2 id="catalog-results-title" className="sr-only">نتایج محصولات</h2>
             <CatalogToolbar query={query} total={result.total} activeCount={filters.length} options={result.availableFilters} />
-            {filters.length > 0 && <div role="group" aria-label="فیلترهای فعال" className="mt-4 flex flex-wrap items-center gap-2">
+            {filters.length > 0 && <div role="group" aria-label="فیلترهای فعال" className="mt-4 flex items-center gap-2 overflow-x-auto pb-2 wide:flex-wrap">
               {filters.map(({ href, label }) => (
                 <Link key={href} href={href} prefetch={false} scroll={false} aria-label={`حذف فیلتر ${label}`}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-muted px-3 text-caption hover:border-control">
+                  className="inline-flex min-h-touch shrink-0 items-center gap-1.5 rounded-lg border border-border bg-muted px-3 text-caption focus-visible:-outline-offset-2 hover:border-accent">
                   {label}<X size={14} aria-hidden="true" />
                 </Link>
               ))}
               <Link href={catalogHref(clearCatalogFilters(query))} prefetch={false} scroll={false}
-                className="inline-flex min-h-9 items-center px-1 text-caption text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                className="inline-flex min-h-touch shrink-0 items-center px-1 text-caption text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
                 پاک کردن همه فیلترها
               </Link>
             </div>}
@@ -66,11 +66,14 @@ function CatalogHeading({ query, banner }: { query: CatalogQuery; banner: Return
         </> : <span aria-current="page" className="font-bold text-foreground">فروشگاه</span>}
       </nav>
       {banner.image ? (
-        <header className={`relative isolate flex min-h-[164px] items-center overflow-clip rounded-panel wide:min-h-[216px] xl:min-h-[244px] ${banner.panoramic ? "bg-campaign text-campaign-foreground" : "bg-muted"}`}>
+        <header className={`relative isolate flex min-h-[156px] items-center overflow-clip rounded-panel border border-border wide:min-h-[188px] xl:min-h-[210px] ${banner.panoramic ? "bg-campaign text-campaign-foreground" : "bg-muted"}`}>
           {banner.panoramic ? <>
-            <div className="absolute inset-y-0 end-0 -z-20 w-full wide:w-[72%]">
-              <Image src={banner.image.src} alt={banner.image.alt} fill loading="eager" fetchPriority="high"
-                sizes="(max-width: 640px) 94vw, (max-width: 1440px) 68vw, 975px" className="object-[40%_36%] wide:object-[50%_2%] max-wide:scale-[1.14] max-wide:origin-left" />
+            <div className="absolute inset-y-0 end-0 -z-20 w-full wide:w-[76%]">
+              <picture>
+                <source media="(max-width: 640px)" type="image/avif" srcSet="/images/brand/v2/alpine-mobile.avif" />
+                <Image src={banner.image.src} alt={banner.image.alt} fill loading="eager" fetchPriority="high"
+                  sizes="(max-width: 640px) 94vw, (max-width: 1440px) 68vw, 975px" className="object-[40%_46%] wide:object-[50%_43%]" />
+              </picture>
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-transparent from-70% to-campaign wide:block" />
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [background-image:var(--campaign-gradient)]" />
@@ -80,9 +83,9 @@ function CatalogHeading({ query, banner }: { query: CatalogQuery; banner: Return
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-l from-muted from-1% via-muted/50 via-25% to-transparent to-65%" />
             </div>
           )}
-          <div className="max-w-[59%] p-4 wide:p-8 xl:p-10">
+          <div className="max-w-[65%] border-s-2 border-accent ps-3 pe-2 ms-4 wide:ms-8 wide:ps-5">
             <h1 className="text-[clamp(1.45rem,3.55vw,3.25rem)] leading-[1.22]">{banner.title}</h1>
-            <p className="mt-2 max-w-[42ch] text-caption leading-relaxed wide:mt-3 wide:text-label xl:text-base">{banner.description}</p>
+            <p className="mt-2 max-w-[42ch] text-caption leading-relaxed wide:mt-3 wide:text-label">{banner.description}</p>
           </div>
         </header>
       ) : (
@@ -106,7 +109,7 @@ function Pagination({ query, result }: { query: CatalogQuery; result: CatalogRes
   if (totalPages <= 1) return null;
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
     .filter((number) => number === 1 || number === totalPages || Math.abs(number - page) <= 1);
-  const button = "grid min-h-touch min-w-touch place-items-center rounded-lg border border-border bg-surface text-label hover:border-control";
+  const button = "grid min-h-touch min-w-touch place-items-center rounded-lg border border-border bg-surface text-label hover:border-accent hover:bg-hover";
   const href = (nextPage: number) => catalogHref({ ...query, page: nextPage }, true);
 
   return (
