@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { RouteScroll } from "@/components/layout/route-scroll";
 import { ShopProvider } from "@/components/layout/shop-provider";
 import { site } from "@/config/site";
 import { siteIndexing } from "@/config/site-metadata";
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Header inventory={inventory} />
             <main id="content" tabIndex={-1}>{children}</main>
             <Footer />
+            <Suspense fallback={null}><RouteScroll /></Suspense>
           </ShopProvider>
         </Providers>
       </body>

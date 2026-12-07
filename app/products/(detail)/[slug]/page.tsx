@@ -5,6 +5,9 @@ import { getProducts } from "@/features/products/service";
 import { loadProduct } from "./product";
 import { colorImages, defaultColor } from "@/features/products/selection";
 
+// A product's metadata belongs to its URL, rather than the shared route shell.
+export const instant = false;
+
 export function generateStaticParams() {
   return getProducts().map(({ slug }) => ({ slug }));
 }

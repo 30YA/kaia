@@ -118,7 +118,7 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
           <div className={detailCards}>{related.map((entry) => <ProductCard key={entry.id} product={entry} layout="catalog" />)}</div>
         </section>}
-        <RecentlyViewed key={product.id} currentId={product.id} />
+        <RecentlyViewed key={`recently-viewed-${product.id}`} currentId={product.id} />
       </div>
     </>
   );
