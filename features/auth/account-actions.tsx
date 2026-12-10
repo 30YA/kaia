@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { IconButton } from "@/components/ui/primitives";
 import { formatDigits } from "@/lib/format";
+import { accountNavigation } from "../account/navigation";
 import type { AuthUser } from "./model";
 import { authMessages } from "./model";
 import { useAuthSession } from "./session-provider";
@@ -41,6 +42,8 @@ export function LogoutAction({ onLogout, className = "" }: { onLogout?: () => vo
     </>
   );
 }
+
+const headerLinks = [0, 1, 2, 3, 7].map((index) => accountNavigation[index]);
 
 const menuActionClass = "flex min-h-touch items-center gap-2 rounded-[calc(var(--radius)-3px)] px-2.5 text-start text-label hover:bg-hover";
 
@@ -83,9 +86,11 @@ export function HeaderAccount() {
       <IconButton ref={trigger} label="حساب کاربری" aria-expanded={open} aria-controls={open ? "auth-account-dropdown" : undefined} onClick={() => setOpen(!open)}>
         <UserRound size={21} aria-hidden="true" /><span className="absolute end-2 top-2 size-[7px] rounded-full bg-accent" aria-hidden="true" />
       </IconButton>
-      {open && <div id="auth-account-dropdown" className="absolute end-0 top-[calc(100%+6px)] z-1 grid w-[230px] gap-0.5 rounded-panel border border-border bg-surface p-1.5 shadow-panel motion-safe:transition-[opacity,transform] motion-safe:duration-180 motion-safe:starting:translate-y-[3px] motion-safe:starting:opacity-[.72]" role="group" aria-label="حساب آزمایشی">
+      {open && <div id="auth-account-dropdown" className="absolute end-0 top-[calc(100%+6px)] z-1 grid max-h-[calc(100dvh-100px)] w-[230px] overflow-auto gap-0.5 rounded-panel border border-border bg-surface p-1.5 shadow-panel motion-safe:transition-[opacity,transform] motion-safe:duration-180 motion-safe:starting:translate-y-[3px] motion-safe:starting:opacity-[.72]" role="group" aria-label="حساب آزمایشی">
         <AccountIdentity user={auth.user} divider />
-        <Link href="/account" className={menuActionClass} onClick={() => setOpen(false)}><UserRound size={17} aria-hidden="true" />ورود به حساب کاربری</Link>
+        {headerLinks.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={menuActionClass} onNavigate={() => setOpen(false)}>
+          <Icon size={17} aria-hidden="true" />{label}
+        </Link>)}
         <LogoutAction className={menuActionClass} onLogout={() => {
           setOpen(false);
           requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-account-entry]")?.focus({ preventScroll: true }));
@@ -105,7 +110,9 @@ export function MobileAccount({ close }: { close: () => void }) {
   return (
     <div className="flex-col py-[5px] [&>*]:self-stretch">
       <AccountIdentity user={auth.user} />
-      <Link href="/account" className={menuActionClass} onNavigate={close}><UserRound size={17} aria-hidden="true" />ورود به حساب کاربری</Link>
+      {headerLinks.map(({ href, label, icon: Icon }) => <Link key={href} href={href} className={menuActionClass} onNavigate={close}>
+        <Icon size={17} aria-hidden="true" />{label}
+      </Link>)}
       <LogoutAction className={menuActionClass} onLogout={close} />
     </div>
   );

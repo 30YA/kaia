@@ -1,18 +1,18 @@
 import { isIdentifier } from "../orders/model";
 
-const key = "kaia-checkout-session";
+const key = (userId?: string) => userId ? `kaia-checkout-session:${userId}` : "kaia-checkout-session";
 
-export function readCheckoutSession() {
-  const id = sessionStorage.getItem(key);
+export function readCheckoutSession(userId?: string) {
+  const id = sessionStorage.getItem(key(userId));
   return isIdentifier(id) ? id : null;
 }
 
-export function startCheckoutSession() {
-  const id = readCheckoutSession() ?? crypto.randomUUID();
-  sessionStorage.setItem(key, id);
+export function startCheckoutSession(userId?: string) {
+  const id = readCheckoutSession(userId) ?? crypto.randomUUID();
+  sessionStorage.setItem(key(userId), id);
   return id;
 }
 
-export function clearCheckoutSession(id: string) {
-  if (readCheckoutSession() === id) sessionStorage.removeItem(key);
+export function clearCheckoutSession(id: string, userId?: string) {
+  if (readCheckoutSession(userId) === id) sessionStorage.removeItem(key(userId));
 }

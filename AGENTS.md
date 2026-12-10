@@ -30,3 +30,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`, then verify changed UI in a browser at mobile and desktop widths.
 - Treat `/products` query parameters as the source of truth for catalog state. Keep catalog filtering, sorting and pagination server-side.
 - Keep changes within the current phase. Product, checkout, account, order and admin routes require explicit scope.
+- Develop the admin panel in its own repository. This repository covers the storefront and customer account.

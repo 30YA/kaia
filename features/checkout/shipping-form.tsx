@@ -35,20 +35,18 @@ function Field({ id, label, error, optional, children }: { id: string; label: st
   );
 }
 
-export function ShippingFormFields({ form, errors, discountedSubtotal, onChange }: {
-  form: ShippingForm;
+export function AddressFormFields({ form, errors, onChange, compact = false }: {
+  form: Pick<ShippingForm, "provinceId" | "cityId" | "addressLine" | "postalCode" | "buildingNumber" | "unitNumber"> & Partial<Pick<ShippingForm, "deliveryNotes">>;
   errors: FieldErrors;
-  discountedSubtotal: number;
   onChange: (field: ShippingField, value: string) => void;
+  compact?: boolean;
 }) {
   const prefix = useId();
   const province = provinces.find(({ id }) => id === form.provinceId);
-  const methods = availableShipping(form.provinceId, form.cityId);
-  const shippingError = errors.shippingMethodId;
   function attributes(name: ShippingField) {
     const id = `${prefix}-${name}`;
     return {
-      id, name, value: form[name], "aria-invalid": Boolean(errors[name]),
+      id, name, value: form[name as keyof typeof form], "aria-invalid": Boolean(errors[name]),
       "aria-describedby": errors[name] ? `${id}-error` : undefined,
     };
   }
@@ -66,14 +64,8 @@ export function ShippingFormFields({ form, errors, discountedSubtotal, onChange 
   const cityField = attributes("cityId");
 
   return (
-    <>
-      <section className={checkoutCardClass} aria-labelledby="recipient-heading">
-        <h3 id="recipient-heading" className={`${checkoutSectionTitleClass} mb-[9px]`}><UserRound size={20} aria-hidden="true" />اطلاعات گیرنده</h3>
-        <p className="mb-4 text-label text-muted-foreground">خرید به‌صورت مهمان انجام می‌شود. برای این سفارش آزمایشی، اطلاعات ساختگی وارد کنید.</p>
-        <div className={`${checkoutFieldsClass} sm:grid-cols-2`}>{recipientFields.map(text)}</div>
-      </section>
-      <section className={`${checkoutCardClass} [&>:not(:first-child)]:mt-[13px]`} aria-labelledby="address-heading">
-        <h3 id="address-heading" className={`${checkoutSectionTitleClass} mb-[9px]`}><MapPin size={20} aria-hidden="true" />آدرس و اطلاعات ارسال</h3>
+      <section className={`${checkoutCardClass} [&>:not(:first-child)]:mt-[13px]`} aria-labelledby={`${prefix}-address-heading`}>
+        <h3 id={`${prefix}-address-heading`} className={`${checkoutSectionTitleClass} mb-[9px]`}><MapPin size={20} aria-hidden="true" />آدرس و اطلاعات ارسال</h3>
         <div className={`${checkoutFieldsClass} sm:grid-cols-2`}>
           <Field id={provinceField.id} label="استان" error={errors.provinceId}>
             <select {...provinceField} className={controlClass} required onChange={(event) => onChange("provinceId", event.target.value)}>
@@ -93,10 +85,46 @@ export function ShippingFormFields({ form, errors, discountedSubtotal, onChange 
           <textarea {...address} className={`${controlClass} resize-y`} required rows={2} maxLength={350} placeholder="خیابان، کوچه و نشانی ساختمان" onChange={(event) => onChange("addressLine", event.target.value)} />
         </Field>
         <div className={`${checkoutFieldsClass} sm:grid-cols-[1.35fr_1fr_1fr]`}>{buildingFields.map(text)}</div>
-        <Field id={notes.id} label="توضیحات ارسال" optional>
+        {!compact && <Field id={notes.id} label="توضیحات ارسال" optional>
           <textarea {...notes} className={`${controlClass} resize-y`} rows={2} maxLength={300} placeholder="توضیح تکمیلی برای تحویل" onChange={(event) => onChange("deliveryNotes", event.target.value)} />
-        </Field>
+        </Field>}
       </section>
+  );
+}
+
+export function ShippingFormFields({ form, errors, discountedSubtotal, onChange, signedIn }: {
+  form: ShippingForm;
+  signedIn?: boolean;
+  errors: FieldErrors;
+  discountedSubtotal: number;
+  onChange: (field: ShippingField, value: string) => void;
+}) {
+  const prefix = useId();
+  const methods = availableShipping(form.provinceId, form.cityId);
+  const shippingError = errors.shippingMethodId;
+  function attributes(name: ShippingField) {
+    const id = `${prefix}-${name}`;
+    return {
+      id, name, value: form[name], "aria-invalid": Boolean(errors[name]),
+      "aria-describedby": errors[name] ? `${id}-error` : undefined,
+    };
+  }
+  function text({ name, label, optional, props }: FieldConfig) {
+    const attrs = attributes(name);
+    return (
+      <Field key={name} id={attrs.id} label={label} optional={optional} error={errors[name]}>
+        <input {...props} {...attrs} className={controlClass} required={!optional} onChange={(event) => onChange(name, event.target.value)} />
+      </Field>
+    );
+  }
+  return (
+    <>
+      <section className={checkoutCardClass} aria-labelledby="recipient-heading">
+        <h3 id="recipient-heading" className={`${checkoutSectionTitleClass} mb-[9px]`}><UserRound size={20} aria-hidden="true" />اطلاعات گیرنده</h3>
+        <p className="mb-4 text-label text-muted-foreground">{signedIn ? "سفارش به حساب آزمایشی شما اضافه می‌شود. اطلاعات ساختگی وارد کنید." : "خرید به‌صورت مهمان انجام می‌شود. برای این سفارش آزمایشی، اطلاعات ساختگی وارد کنید."}</p>
+        <div className={`${checkoutFieldsClass} sm:grid-cols-2`}>{recipientFields.map(text)}</div>
+      </section>
+      <AddressFormFields form={form} errors={errors} onChange={onChange} />
       <fieldset className={`${checkoutCardClass} grid gap-[9px]`} aria-labelledby="shipping-method-heading" aria-describedby={shippingError ? `${prefix}-shipping-error` : undefined}>
         <h3 id="shipping-method-heading" className={`${checkoutSectionTitleClass} mb-px`}><Truck size={20} aria-hidden="true" />روش ارسال</h3>
         {methods.length === 0 && <p className="text-label text-muted-foreground">برای دیدن روش‌های ارسال آزمایشی، استان و شهر را انتخاب کنید.</p>}

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useAuthSession } from "../auth/session-provider";
 import { emptyShippingForm, type ShippingForm } from "./model";
 
 interface Draft {
@@ -14,6 +15,11 @@ const initial: Draft = { form: emptyShippingForm, payment: "", sessionId: null, 
 const DraftContext = createContext<readonly [Draft, Dispatch<SetStateAction<Draft>>] | null>(null);
 
 export function CheckoutDraft({ children }: { children: ReactNode }) {
+  const { auth } = useAuthSession();
+  return <SessionDraft key={auth.status === "authenticated" ? auth.session.sessionId : auth.status === "initializing" ? "initializing" : "guest"}>{children}</SessionDraft>;
+}
+
+function SessionDraft({ children }: { children: ReactNode }) {
   const state = useState(initial);
   return <DraftContext.Provider value={state}>{children}</DraftContext.Provider>;
 }

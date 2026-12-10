@@ -16,7 +16,7 @@ export function reviewedCheckout(
   return { ...quote, method: quote.method, shippingCost: quote.summary.shippingCost };
 }
 
-export function createOrderSnapshot(quote: NonNullable<ReturnType<typeof reviewedCheckout>>): MockOrder {
+export function createOrderSnapshot(quote: NonNullable<ReturnType<typeof reviewedCheckout>>, userId?: string): MockOrder {
   const { lines, summary, method, shippingCost } = quote;
   const items = lines.map(({ item, product, variant, unitPrice, lineTotal }): OrderItem => {
     if (!product || !variant || unitPrice === undefined) throw new Error("Unresolved order line");
@@ -30,6 +30,7 @@ export function createOrderSnapshot(quote: NonNullable<ReturnType<typeof reviewe
   const id = crypto.randomUUID();
   return {
     id,
+    ...(userId ? { userId } : {}),
     orderNumber: `KA-${id.replaceAll("-", "").slice(0, 12).toUpperCase()}`,
     createdAt: Date.now(),
     status: "confirmed",

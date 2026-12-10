@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { AccountEntry } from "@/features/account/entry";
+import { AccountOverview } from "@/features/account/overview";
 
-export const metadata: Metadata = {
-  title: "حساب کاربری | کایا",
-  description: "فضای حساب آزمایشی کایا",
-  robots: { index: false, follow: false },
-  openGraph: null,
-  twitter: null,
-};
+// The shared demo-session guard reveals this segment only after browser hydration.
+export const instant = false;
 
-export default function AccountPage() {
-  return <AccountEntry />;
+export const metadata: Metadata = { title: "حساب کاربری | کایا" };
+
+export default function Page() {
+  return <AccountOverview />;
 }

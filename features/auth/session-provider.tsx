@@ -1,13 +1,18 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { AuthState, SignedIn } from "./model";
 import { getCurrentSession, logout } from "./repository";
+
+import { useAddressSession } from "../addresses/store";
+import { useReviewSession } from "../reviews/store";
+import { normalizeDisplayName } from "../profile/service";
 
 const SessionContext = createContext<{
   auth: AuthState;
   signedIn: (session: SignedIn) => void;
   signOut: () => boolean;
+  updateDisplayName: (name: string) => boolean;
 } | null>(null);
 
 export function AuthSessionProvider({ children }: { children: ReactNode }) {
@@ -47,6 +52,20 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [auth]);
 
+  const sessionId = auth.status === "authenticated" ? auth.session.sessionId : undefined;
+  useEffect(() => {
+    if (useAddressSession.getState().data?.sessionId !== sessionId) useAddressSession.setState({ data: undefined });
+    if (useReviewSession.getState().data?.sessionId !== sessionId) useReviewSession.setState({ data: undefined });
+  }, [sessionId]);
+
+  function updateDisplayName(value: string) {
+    const displayName = normalizeDisplayName(value);
+    if (!displayName || auth.status !== "authenticated" || auth.session.expiresAt <= Date.now()) return false;
+    setAuth((current) => current.status === "authenticated" && current.session.sessionId === sessionId
+      ? { ...current, user: { ...current.user, displayName } } : current);
+    return true;
+  }
+
   function signOut() {
     try {
       logout(sessionStorage);
@@ -57,11 +76,16 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  return <SessionContext.Provider value={{ auth, signedIn: setAuth, signOut }}>{children}</SessionContext.Provider>;
+  return <SessionContext.Provider value={{ auth, signedIn: setAuth, signOut, updateDisplayName }}>{children}</SessionContext.Provider>;
 }
 
+const subscribeToHydration = () => () => {};
+const initializing: AuthState = { status: "initializing" };
+
 export function useAuthSession() {
+  // A streamed header can hydrate after the provider has restored the browser session.
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const session = useContext(SessionContext);
   if (!session) throw new Error("Missing auth session provider");
-  return session;
+  return hydrated ? session : { ...session, auth: initializing };
 }

@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Ban, Check, CircleAlert, ShoppingBag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/ui/brand";
-import { formatNumber, formatPrice } from "@/lib/format";
+import { formatDate, formatNumber, formatPrice } from "@/lib/format";
 import { cartSummaryRowsClass, cartSummaryTotalClass } from "../cart/styles";
 import { checkoutFactsClass, checkoutProductListClass } from "../checkout/styles";
 import { synchronizePurchasedCart } from "../cart/store";
@@ -14,12 +14,11 @@ import { clearCheckoutSession } from "../checkout/session";
 import { resetCheckoutDraft, useCheckoutDraft } from "../checkout/draft";
 import { mockPaymentMethod } from "../payments/model";
 import { getPaymentResult, withCheckoutLock } from "../payments/service";
+import { useAuthSession } from "../auth/session-provider";
 import { ItemPreview } from "./item-preview";
 import type { MockOrder } from "./model";
 
 type Result = { type: "success"; order: MockOrder } | { type: "failed" | "cancelled" | "missing" | "storage" };
-
-const dateFormat = new Intl.DateTimeFormat("fa-IR", { dateStyle: "long", timeZone: "Asia/Tehran" });
 
 const resultLayoutClass = "shell relative isolate grid min-h-[58vh] justify-items-center py-section";
 const resultCardClass = "w-full max-w-[660px]";
@@ -46,7 +45,7 @@ function Success({ order }: { order: MockOrder }) {
         <h2 className="text-heading">خلاصه سفارش</h2>
         <dl className={checkoutFactsClass}>
           <div><dt>شماره سفارش</dt><dd><bdi dir="ltr">{order.orderNumber}</bdi></dd></div>
-          <div><dt>تاریخ ثبت</dt><dd>{dateFormat.format(order.createdAt)}</dd></div>
+          <div><dt>تاریخ ثبت</dt><dd>{formatDate(order.createdAt)}</dd></div>
           <div><dt>روش پرداخت</dt><dd>{mockPaymentMethod.title}</dd></div>
           <div><dt>روش ارسال</dt><dd>{order.shippingMethod.title}</dd></div>
           <div><dt>تعداد کالاها</dt><dd>{formatNumber(count)} عدد</dd></div>
@@ -63,6 +62,7 @@ function Success({ order }: { order: MockOrder }) {
         <div className={cartSummaryTotalClass}><span>مبلغ سفارش آزمایشی</span><strong className="text-accent">{formatPrice(order.pricing.finalTotal)}</strong></div>
       </div>
       <div className={resultActionsClass}>
+        {order.userId && <Link href={`/account/orders/${order.id}`} className="action border-control hover:bg-hover">مشاهده و پیگیری سفارش</Link>}
         <Link href="/products" className="action action-primary">ادامه خرید<ArrowLeft size={17} aria-hidden="true" /></Link>
       </div>
     </>
@@ -78,6 +78,8 @@ const copy = {
 };
 
 export function OrderResult() {
+  const { auth } = useAuthSession();
+  const userId = auth.status === "authenticated" ? auth.user.id : undefined;
   const search = useSearchParams();
   const attempt = search.get("attempt");
   const [, setDraft] = useCheckoutDraft();
@@ -86,13 +88,15 @@ export function OrderResult() {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    if (auth.status === "initializing") return;
     let current = true;
     withCheckoutLock<Result>(async () => {
       const record = getPaymentResult(localStorage, attempt);
       if (!record) return { type: "missing" };
       if (record.attempt.status === "success" && record.order) {
+        if (record.order.userId && record.order.userId !== userId) return { type: "missing" };
         await synchronizePurchasedCart(record.order);
-        clearCheckoutSession(record.attempt.sessionId);
+        clearCheckoutSession(record.attempt.sessionId, record.order.userId);
         return { type: "success", order: record.order };
       }
       if (record.attempt.status === "failed" || record.attempt.status === "cancelled") return { type: record.attempt.status };
@@ -108,7 +112,7 @@ export function OrderResult() {
       requestAnimationFrame(() => { if (current) titleRef.current?.focus({ preventScroll: true }); });
     });
     return () => { current = false; };
-  }, [attempt, retry, setDraft]);
+  }, [attempt, auth.status, retry, setDraft, userId]);
 
   if (!loaded || loaded.attempt !== attempt) return <ResultSkeleton />;
   const { result } = loaded;

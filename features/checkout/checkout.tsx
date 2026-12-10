@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, CircleAlert, ShoppingBag } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { CheckoutAddresses } from "../addresses/checkout-addresses";
+import { prefillAddress } from "../addresses/service";
+import { demoAccounts, getCurrentSession } from "../auth/repository";
+import { useAuthSession } from "../auth/session-provider";
 import { Modal } from "@/components/ui/modal";
 import { formatPrice } from "@/lib/format";
 import { cartSummaryTotalClass, cartTextActionClass } from "../cart/styles";
@@ -14,7 +18,7 @@ import { mockPaymentMethod, type PaymentAttempt, type PaymentOutcome } from "../
 import { cancelPayment, completeMockPayment, completedPayment, initiatePayment, withCheckoutLock } from "../payments/service";
 import type { CheckoutProduct } from "./catalog";
 import { useCheckoutDraft } from "./draft";
-import { checkoutQuote, normalizeShippingForm, updateShippingField, validateShipping, type ShippingField } from "./model";
+import { checkoutQuote, emptyShippingForm, normalizeShippingForm, updateShippingField, validateShipping, type ShippingField } from "./model";
 import { ReviewSections } from "./review";
 import { readCheckoutSession, startCheckoutSession } from "./session";
 import { ShippingFormFields } from "./shipping-form";
@@ -41,6 +45,11 @@ function CartGuard({ empty }: { empty: boolean }) {
 export function Checkout({ products }: { products: readonly CheckoutProduct[] }) {
   const router = useRouter();
   const search = useSearchParams();
+  const { auth } = useAuthSession();
+  const customer = auth.status === "authenticated" ? auth : undefined;
+  const userId = customer?.user.id;
+  const authSessionId = customer?.session.sessionId;
+  const [selectedAddress, setSelectedAddress] = useState("");
   const hydrated = useCartHydrated();
   const items = useCart((store) => store.items);
   const couponCode = useCart((store) => store.couponCode);
@@ -68,10 +77,10 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
   const cartValid = items.length > 0 && summary.invalidCount === 0 && summary.priceValid;
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || auth.status === "initializing") return;
     let current = true;
     withCheckoutLock(() => {
-      const sessionId = readCheckoutSession();
+      const sessionId = readCheckoutSession(userId);
       return sessionId ? completedPayment(localStorage, sessionId) : undefined;
     }).then((previous) => {
       if (!current) return;
@@ -79,7 +88,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
       else setSessionChecked(true);
     }).catch(() => { if (current) setSessionChecked(true); });
     return () => { current = false; };
-  }, [hydrated, router]);
+  }, [auth.status, hydrated, router, userId]);
 
   useEffect(() => {
     if (!hydrated || !requestedReview || review) return;
@@ -127,7 +136,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
     setProcessing(true);
     setNotice("");
     try {
-      const sessionId = draft.sessionId ?? startCheckoutSession();
+      const sessionId = draft.sessionId ?? startCheckoutSession(userId);
       const next = await withCheckoutLock(() => {
         const fresh = reviewedCheckout(readCheckoutCart(), products, form, payment);
         if (!fresh || fresh.fingerprint !== quote.fingerprint) return undefined;
@@ -161,14 +170,16 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
       const result = await withCheckoutLock(async () => {
         if (outcome === "cancelled") return cancelPayment(localStorage, attempt.id, attempt.sessionId);
         if (outcome === "failed") return completeMockPayment(localStorage, attempt.id, attempt.sessionId, outcome);
+        const live = getCurrentSession(sessionStorage, Date.now());
+        const currentSessionId = live.status === "authenticated" ? live.session.sessionId : undefined;
         const fresh = reviewedCheckout(readCheckoutCart(), products, form, payment);
-        if (!fresh || fresh.fingerprint !== attempt.fingerprint) {
+        if (currentSessionId !== authSessionId || !fresh || fresh.fingerprint !== attempt.fingerprint) {
           cancelPayment(localStorage, attempt.id, attempt.sessionId);
           return undefined;
         }
         const completed = completeMockPayment(localStorage, attempt.id, attempt.sessionId, "success", {
           fingerprint: fresh.fingerprint,
-          order: createOrderSnapshot(fresh),
+          order: createOrderSnapshot(fresh, userId),
         });
         if (completed?.order) {
           try {
@@ -216,6 +227,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
   return (
     <>
       <CheckoutProgress activeStep={review ? 2 : 1} />
+      {auth.status === "expired" && <p className={`${alertClass} mb-3`} role="status">نشست آزمایشی به پایان رسید و فرم ارسال پاک شد. دوباره وارد شو یا به‌صورت مهمان ادامه بده.</p>}
       <div className={checkoutGridClass}>
         <CheckoutSummary quote={quote} couponCode={couponCode} products={products} />
         <form className="grid min-w-0 gap-3.5 lg:col-start-1 lg:row-start-1" noValidate autoComplete="off" method="post" onSubmit={submit}>
@@ -232,7 +244,17 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
                 setPaymentError(false);
                 setDraft((current) => ({ ...current, payment: mockPaymentMethod.id }));
               }} />
-          ) : <ShippingFormFields form={form} errors={submitted ? fieldErrors : {}} discountedSubtotal={summary.discountedSubtotal} onChange={changeField} />}
+          ) : <>
+            {customer && <CheckoutAddresses userId={customer.user.id} sessionId={customer.session.sessionId} selected={selectedAddress}
+              onSelect={(address) => {
+                setSelectedAddress(address?.id ?? "");
+                setRecovering(false);
+                setDraft((current) => ({ ...current, reviewedQuote: null, form: address
+                  ? prefillAddress({ ...current.form, phoneNumber: current.form.phoneNumber || demoAccounts.find(({ id }) => id === userId)?.phone || "" }, address)
+                  : { ...emptyShippingForm, phoneNumber: current.form.phoneNumber, email: current.form.email } }));
+              }} />}
+            <ShippingFormFields form={form} errors={submitted ? fieldErrors : {}} discountedSubtotal={summary.discountedSubtotal} onChange={changeField} signedIn={Boolean(customer)} />
+          </>}
           {review && <button type="button" className={`${cartTextActionClass} justify-self-start underline underline-offset-4`} onClick={goToShipping}>بازگشت به اطلاعات ارسال</button>}
           <div data-checkout-actions className="grid grid-cols-[minmax(0,1fr)] gap-x-3 gap-y-[7px] rounded-panel border border-border bg-surface p-[11px] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center checkout-sticky:fixed checkout-sticky:inset-x-0 checkout-sticky:bottom-0 checkout-sticky:z-[calc(var(--layer-header)-1)] checkout-sticky:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] checkout-sticky:rounded-none checkout-sticky:pt-2 checkout-sticky:pb-[calc(7px+env(safe-area-inset-bottom))] checkout-sticky:ps-[max(var(--gutter),env(safe-area-inset-right))] checkout-sticky:pe-[max(var(--gutter),env(safe-area-inset-left))]">
             <div data-checkout-action-total className="grid content-center gap-px text-caption text-muted-foreground [&>strong]:text-label [&>strong]:text-accent"><span>{summary.shippingCost === null ? "مبلغ فعلی سفارش" : "مبلغ نهایی سفارش"}</span><strong>{formatPrice(summary.estimatedTotal)}</strong></div>

@@ -23,12 +23,21 @@ export type OrderPricing = Pick<CartSummary, "compareAtSubtotal" | "subtotal" | 
   currency: "toman";
 };
 
+export const orderStatuses = ["pending", "confirmed", "processing", "readyToShip", "shipped", "delivered", "cancelled"] as const;
+export type OrderStatus = (typeof orderStatuses)[number];
+export const paymentStatuses = ["unpaid", "pending", "paid", "failed", "cancelled"] as const;
+export type PaymentStatus = (typeof paymentStatuses)[number];
+export type OrderEvent = { status: OrderStatus; at: number };
+
 export interface MockOrder {
   id: string;
   orderNumber: string;
   createdAt: number;
-  status: "confirmed";
-  paymentStatus: "paid";
+  userId?: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  events?: readonly OrderEvent[];
+  trackingCode?: string;
   items: readonly OrderItem[];
   pricing: OrderPricing;
   shippingMethod: { id: ShippingMethod["id"]; title: string; eta: string };
@@ -60,10 +69,11 @@ function isOrderPricing(value: unknown): value is OrderPricing {
 }
 
 export function isMockOrder(value: unknown): value is MockOrder {
-  const { id, orderNumber, createdAt, status, paymentStatus, items, pricing, shippingMethod, paymentMethod, isMock } = asRecord(value);
+  const { id, orderNumber, createdAt, userId, status, paymentStatus, items, pricing, shippingMethod, paymentMethod, isMock } = asRecord(value);
   const shipping = asRecord(shippingMethod);
   return isIdentifier(id) && typeof orderNumber === "string" && /^KA-[A-F0-9]{12}$/.test(orderNumber) &&
     isMoney(createdAt) && createdAt <= 8.64e15 && status === "confirmed" && paymentStatus === "paid" &&
+    (userId === undefined || typeof userId === "string" && /^demo-[a-z-]+$/.test(userId)) &&
     Array.isArray(items) && items.length > 0 && items.every(isOrderItem) && isOrderPricing(pricing) &&
     linesSubtotal(items) === pricing.subtotal && shippingMethods.some((method) => method.id === shipping.id) &&
     typeof shipping.title === "string" && typeof shipping.eta === "string" &&

@@ -1,5 +1,5 @@
-import { AuthSkeleton } from "@/features/auth/shell";
+import { AccountSkeleton } from "@/features/account/ui";
 
 export default function AccountLoading() {
-  return <div className="shell grid min-h-[55vh] content-center py-[26px]"><AuthSkeleton className="w-full max-w-[420px] justify-self-center" /></div>;
+  return <AccountSkeleton />;
 }
