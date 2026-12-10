@@ -1,0 +1,10 @@
+export const checkoutPageClass = "shell pt-[clamp(14px,2.4vw,36px)] pb-section";
+export const checkoutGridClass = "grid items-start gap-[clamp(16px,2.2vw,32px)] lg:grid-cols-[minmax(0,1fr)_clamp(340px,30vw,412px)]";
+export const checkoutCardClass = "min-w-0 rounded-panel border border-border bg-surface p-[clamp(14px,2vw,22px)]";
+export const checkoutFieldsClass = "grid gap-3";
+export const checkoutSectionTitleClass = "flex items-center gap-2 text-[clamp(1.05rem,1.65vw,1.25rem)] [&>svg]:shrink-0 [&>svg]:text-accent";
+export const checkoutOptionClass = "grid min-h-touch cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[9px] gap-y-1 rounded-[calc(var(--radius)-2px)] border border-control p-[11px] has-checked:border-accent has-checked:bg-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ring sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center";
+export const checkoutRadioClass = "mt-1 size-[17px] accent-accent sm:mt-0";
+export const checkoutOptionBodyClass = "grid min-w-0 text-label [&_span]:text-caption [&_span]:text-muted-foreground";
+export const checkoutFactsClass = "grid gap-[9px] [&>div]:grid [&>div]:grid-cols-[minmax(78px,.7fr)_minmax(0,1.5fr)] [&>div]:items-baseline [&>div]:gap-2.5 [&>div]:text-label [&_dt]:text-muted-foreground [&_dd]:wrap-anywhere";
+export const checkoutProductListClass = "grid max-h-[270px] gap-[3px] overflow-auto border-be border-border pb-[7px]";

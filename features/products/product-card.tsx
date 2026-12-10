@@ -12,7 +12,8 @@ import type { Product } from "./types";
 const homeImageSizes = "(max-width: 767px) 46vw, (max-width: 1023px) 23vw, 330px";
 const catalogImageSizes = "(max-width: 767px) 48vw, (max-width: 1023px) 31vw, (max-width: 1279px) 25vw, 260px";
 
-export type ProductCardData = Pick<Product, "id" | "slug" | "name" | "image" | "description" | "colors" | "priceToman" | "compareAtPriceToman" | "isNew" | "isBestSeller"> & {
+export type ProductCardData = Pick<Product, "id" | "slug" | "name" | "image" | "colors" | "priceToman" | "compareAtPriceToman" | "isNew" | "isBestSeller"> & {
+  description?: Product["description"];
   variants: readonly { stock: number }[];
 };
 

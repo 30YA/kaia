@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cartTotals, resolveCart, updateProductQuantity } from "../features/cart/model";
+import { updateProductQuantity } from "../features/cart/model";
+import { resolveCart, summarizeCart } from "../features/cart/pricing";
 import { discountPercent, variantPrice } from "../features/products/pricing";
 import { getProductBySlug, getProductsByIds, getRelatedProducts } from "../features/products/service";
 import { colorImages, defaultColor, findVariant, purchaseQuantity, remainingStock, sizeForColor } from "../features/products/selection";
@@ -33,7 +34,7 @@ test("uses variant prices in purchase and cart, base prices as fallback and vali
   assert.equal(discountPercent(getProductBySlug("alpine")!), 12);
   assert.equal(discountPercent(variantPrice(forest, special)), 0);
   const items = updateProductQuantity([], forest, special.id, 2).items;
-  assert.equal(cartTotals(resolveCart(items, [forest])).totalToman, 3_380_000);
+  assert.equal(summarizeCart(resolveCart(items, [forest]), null).subtotal, 3_380_000);
 });
 
 test("bounds quantity by remaining stock and rejects unknown, sold-out and excessive additions", () => {

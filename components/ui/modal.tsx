@@ -47,11 +47,16 @@ export function Modal({ title, mode, viewKey, onClose, feedback, footer, childre
       ref={ref}
       aria-labelledby={titleId}
       onKeyDown={(event) => {
-        if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
+        if (event.key !== "Escape" || event.nativeEvent.isComposing ||
+            event.target instanceof Element && event.target.closest("dialog") !== event.currentTarget) return;
         event.preventDefault();
         onClose();
       }}
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        onClose();
+      }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <div className="flex w-full min-w-0 flex-col">

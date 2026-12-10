@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:where(:root:not([data-theme]) *, [data-theme="dark"], [data-theme="dark"] *));
 @custom-variant current (&[aria-current]);
+@custom-variant cart-mobile (@media (width < 1024px) and (height >= 450px));
+@custom-variant checkout-mobile (@media (width < 1024px) and (height >= 490px));
+@custom-variant checkout-sticky {
+  @media (width < 1024px) and (height >= 490px) {
+    [data-checkout-page]:not(:has(:is(input:not([type="radio"]), select, textarea):focus)) & {
+      @slot;
+    }
+  }
+}
 
 @theme {
   --breakpoint-wide: 40.0625rem;

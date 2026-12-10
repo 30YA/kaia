@@ -3,11 +3,13 @@ import { persist } from "zustand/middleware";
 
 interface WishlistStore {
   ids: readonly string[];
+  add: (id: string) => void;
   toggle: (id: string) => void;
 }
 
 export const useWishlist = create<WishlistStore>()(persist((set) => ({
   ids: [],
+  add: (id) => set((state) => state.ids.includes(id) ? state : { ids: [...state.ids, id] }),
   toggle: (id) => set(({ ids }) => ({
     ids: ids.includes(id) ? ids.filter((entry) => entry !== id) : [...ids, id],
   })),

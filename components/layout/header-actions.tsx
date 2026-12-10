@@ -1,11 +1,12 @@
 "use client";
 
-import { Heart, Menu, Search, ShoppingBag, UserRound } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { HeaderAccount } from "@/features/auth/account-actions";
 import { formatNumber } from "@/lib/format";
-import { cartQuantity } from "@/features/cart/model";
+import { totalQuantity } from "@/features/cart/model";
 import { useCart } from "@/features/cart/store";
 import { PanelTrigger } from "@/features/products/panel-trigger";
-import type { ShopInventory } from "@/features/products/service";
 import { ThemePreferences, ThemeToggle } from "@/features/theme/theme-toggle";
 import { useWishlist } from "@/features/wishlist/store";
 
@@ -15,14 +16,12 @@ export function MobileMenuButton() {
   return <PanelTrigger label="باز کردن منو" view={{ kind: "menu" }} className="justify-self-start lg:hidden" icon><Menu size={23} aria-hidden="true" /></PanelTrigger>;
 }
 
-export function HeaderActions({ inventory }: { inventory: ShopInventory }) {
-  const items = useCart((store) => store.items);
-  const ids = useWishlist((store) => store.ids);
-  const count = items.reduce((total, item) => {
-    const product = inventory.find(({ id }) => id === item.productId);
-    return total + cartQuantity(item.quantity, product?.variants[item.variantId]);
-  }, 0);
-  const saved = inventory.filter(({ id }) => ids.includes(id)).length;
+export function HeaderActions({ productIds }: { productIds: readonly string[] }) {
+  const pathname = usePathname();
+  const count = useCart((store) => totalQuantity(store.items));
+  const saved = useWishlist((store) => productIds.filter((id) => store.ids.includes(id)).length);
+  const cartLabel = count ? `سبد خرید، ${formatNumber(count)} کالا` : "سبد خرید";
+  const cartIcon = <><ShoppingBag size={21} aria-hidden="true" /><span className={counterClass} aria-hidden="true">{formatNumber(count)}</span></>;
 
   return (
     <div className="flex min-w-0 items-center justify-self-end">
@@ -31,13 +30,14 @@ export function HeaderActions({ inventory }: { inventory: ShopInventory }) {
       </PanelTrigger>
       <PanelTrigger label="جست‌وجو" view={{ kind: "search" }} className="lg:hidden" icon><Search size={21} aria-hidden="true" /></PanelTrigger>
       <div className="hidden items-center rounded-lg border border-border lg:flex [&>button]:rounded-e-none [&>label]:rounded-s-none"><ThemeToggle /><ThemePreferences compact /></div>
-      <PanelTrigger label="حساب کاربری" view={{ kind: "help", topic: "account" }} className="max-lg:hidden" icon><UserRound size={21} aria-hidden="true" /></PanelTrigger>
+      <HeaderAccount />
       <PanelTrigger label={saved ? `علاقه‌مندی‌ها، ${formatNumber(saved)} محصول` : "علاقه‌مندی‌ها"} view={{ kind: "wishlist" }} className="max-lg:hidden" icon>
         <Heart size={21} aria-hidden="true" />{saved > 0 && <span className={counterClass} aria-hidden="true">{formatNumber(saved)}</span>}
       </PanelTrigger>
-      <PanelTrigger label={count ? `سبد خرید، ${formatNumber(count)} کالا` : "سبد خرید"} view={{ kind: "cart" }} icon>
-        <ShoppingBag size={21} aria-hidden="true" /><span className={counterClass} aria-hidden="true">{formatNumber(count)}</span>
-      </PanelTrigger>
+      {pathname === "/cart"
+        ? <a href="#cart-heading" aria-label={cartLabel} aria-current="page" className="relative inline-grid size-touch flex-none place-items-center rounded-lg hover:bg-hover">{cartIcon}</a>
+        : <PanelTrigger label={cartLabel} view={{ kind: "cart" }} icon>{cartIcon}</PanelTrigger>}
+
     </div>
   );
 }

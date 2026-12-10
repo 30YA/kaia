@@ -1,8 +1,18 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { AuthSessionProvider } from "@/features/auth/session-provider";
+import { cartStorageKey, useCart } from "@/features/cart/store";
 import { ThemeProvider } from "next-themes";
 
 export function Providers({ children }: { children: ReactNode }) {
-  return <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem storageKey="kaia-theme" disableTransitionOnChange>{children}</ThemeProvider>;
+  useEffect(() => {
+    function syncCart(event: StorageEvent) {
+      if (event.storageArea === localStorage && (event.key === cartStorageKey || event.key === null)) void useCart.persist.rehydrate();
+    }
+    window.addEventListener("storage", syncCart);
+    return () => window.removeEventListener("storage", syncCart);
+  }, []);
+
+  return <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem storageKey="kaia-theme" disableTransitionOnChange><AuthSessionProvider>{children}</AuthSessionProvider></ThemeProvider>;
 }

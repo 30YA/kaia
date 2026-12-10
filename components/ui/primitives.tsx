@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 
-type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { label: string };
+type IconButtonProps = ComponentPropsWithRef<"button"> & { label: string };
 
 export function IconButton({ label, className = "", children, ...props }: IconButtonProps) {
   return <button type="button" className={`relative inline-grid size-touch flex-none place-items-center rounded-lg hover:bg-hover motion-safe:transition-colors motion-safe:duration-180 ${className}`} aria-label={label} title={label} {...props}>{children}</button>;

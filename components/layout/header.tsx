@@ -1,11 +1,11 @@
 import { Truck } from "lucide-react";
 import { Logo } from "@/components/ui/brand";
 import { site } from "@/config/site";
-import type { ShopInventory } from "@/features/products/service";
+import { Suspense } from "react";
 import { HeaderNavigation } from "./header-navigation";
 import { HeaderActions, MobileMenuButton } from "./header-actions";
 
-export function Header({ inventory }: { inventory: ShopInventory }) {
+export function Header({ productIds }: { productIds: readonly string[] }) {
   return (
     <>
       <div id="top" role="region" aria-label="اطلاعیه فروشگاه" className="flex min-h-7 items-center justify-center gap-2 border-b border-border bg-muted px-[var(--gutter)] py-1 text-caption text-secondary">
@@ -16,7 +16,7 @@ export function Header({ inventory }: { inventory: ShopInventory }) {
           <MobileMenuButton />
           <Logo className="col-start-2 justify-self-center lg:col-start-1 lg:justify-self-start" />
           <HeaderNavigation />
-          <HeaderActions inventory={inventory} />
+          <Suspense fallback={<div className="h-touch" />}><HeaderActions productIds={productIds} /></Suspense>
         </div>
       </header>
     </>

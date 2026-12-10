@@ -38,7 +38,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     if (view || !trigger.current) return;
-    trigger.current.focus({ preventScroll: true });
+    const target = trigger.current.isConnected ? trigger.current : document.getElementById("content");
+    target?.focus({ preventScroll: true });
     trigger.current = null;
   }, [view]);
 
@@ -61,7 +62,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   return (
     <ShopContext.Provider value={{ open, close, announce: (message) => setNotice({ message }) }}>
       {children}
-      <div className={toastRegion} role="status">{!panel && feedback}</div>
+      <div data-shop-toast className={`${toastRegion} cart-mobile:[body:has([data-cart-mobile-bar])_&]:bottom-[calc(105px+env(safe-area-inset-bottom))]`} role="status">{!panel && feedback}</div>
       {view && panel && (
         <Modal title={panel.title} viewKey={panel.title} mode={isDrawer ? "drawer" : "dialog"} onClose={close} feedback={feedback}>
           <Suspense fallback={<p role="status">در حال بارگذاری…</p>}>{panel.content}</Suspense>

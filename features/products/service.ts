@@ -9,15 +9,6 @@ export function getCategories() {
   return Object.values(categories);
 }
 
-export function getShopInventory() {
-  return productData.map(({ id, variants }) => ({
-    id,
-    variants: Object.fromEntries(variants.map((variant) => [variant.id, variant.stock])),
-  }));
-}
-
-export type ShopInventory = ReturnType<typeof getShopInventory>;
-
 export function getProductBySlug(slug: string) {
   return productData.find((product) => product.slug === slug);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { formatNumber } from "@/lib/format";
 import { useCart } from "../cart/store";
@@ -15,9 +16,10 @@ export function useProductSelection(product: Product) {
   const [message, setMessage] = useState("");
   const sizeField = useRef<HTMLFieldSetElement>(null);
   const { open, announce } = useShop();
-  const updateCart = useCart((store) => store.update);
+  const pathname = usePathname();
+  const addItem = useCart((store) => store.addItem);
   const variant = findVariant(product, color, size);
-  const inCart = useCart(({ items }) => items.find(({ variantId }) => variantId === variant?.id)?.quantity ?? 0);
+  const inCart = useCart(({ items }) => items.find(({ productId, variantId }) => productId === product.id && variantId === variant?.id)?.quantity ?? 0);
   const remaining = remainingStock(variant, inCart);
   const quantity = purchaseQuantity(requested, remaining);
   const hasStock = product.variants.some((option) => option.stock > 0);
@@ -36,7 +38,7 @@ export function useProductSelection(product: Product) {
 
   function changeVariant(nextColor?: ColorId, nextSize?: ProductSize) {
     const nextVariant = findVariant(product, nextColor, nextSize);
-    const alreadyAdded = useCart.getState().items.find((item) => item.variantId === nextVariant?.id)?.quantity ?? 0;
+    const alreadyAdded = useCart.getState().items.find((item) => item.productId === product.id && item.variantId === nextVariant?.id)?.quantity ?? 0;
     setSize(nextSize);
     setRequested(purchaseQuantity(quantity, remainingStock(nextVariant, alreadyAdded)));
   }
@@ -62,11 +64,11 @@ export function useProductSelection(product: Product) {
       return;
     }
     if (!variant || remaining < quantity) return;
-    if (updateCart(product, variant.id, quantity)) {
+    if (addItem(product, variant.id, quantity)) {
       announce(`${formatNumber(quantity)} عدد از ${product.name} به سبد خرید اضافه شد.`);
       setRequested(1);
       const selectedSize = sizeField.current?.querySelector<HTMLElement>("input:checked");
-      open({ kind: "cart" }, quantity === remaining ? selectedSize ?? source : source);
+      if (pathname !== "/cart") open({ kind: "cart" }, quantity === remaining ? selectedSize ?? source : source);
     } else {
       setMessage("تعداد انتخابی از موجودی قابل خرید بیشتر است. تعداد را دوباره بررسی کن.");
     }

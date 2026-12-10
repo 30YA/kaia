@@ -1,13 +1,12 @@
 "use client";
 
-import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Check, ShoppingBag } from "lucide-react";
 import { useId, type ReactNode, type Ref } from "react";
-import { IconButton } from "@/components/ui/primitives";
-import { formatNumber } from "@/lib/format";
+import { QuantityControl } from "@/components/ui/quantity-control";
 import { WishlistButton } from "../wishlist/wishlist-button";
 import { colors } from "./options";
 import { findVariant } from "./selection";
-import type { Product } from "./types";
+import type { ColorId, Product } from "./types";
 import type { useProductSelection } from "./use-product-selection";
 
 type Selection = ReturnType<typeof useProductSelection>["selection"];
@@ -15,7 +14,12 @@ type Selection = ReturnType<typeof useProductSelection>["selection"];
 const choice = "relative grid size-touch shrink-0 cursor-pointer place-items-center rounded-lg border border-control text-label has-checked:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-disabled:cursor-default";
 const input = "absolute inset-0 z-10 size-full cursor-[inherit] opacity-0";
 
-export function PurchaseOptions({ product, selection, sizeField, sizeGuide }: { product: Product; selection: Selection; sizeField: Ref<HTMLFieldSetElement>; sizeGuide?: ReactNode }) {
+export function VariantOptions({ product, selection, sizeField, sizeGuide }: {
+  product: Pick<Product, "colors" | "sizes" | "variants">;
+  selection: Pick<Selection, "size" | "status" | "message" | "chooseColor" | "chooseSize"> & { color?: ColorId };
+  sizeField?: Ref<HTMLFieldSetElement>;
+  sizeGuide?: ReactNode;
+}) {
   const id = useId();
   return (
     <div className="grid gap-3">
@@ -61,13 +65,22 @@ export function PurchaseOptions({ product, selection, sizeField, sizeGuide }: { 
         <p>{selection.status}</p>
         {selection.message && <p className="mt-1 text-error">{selection.message}</p>}
       </div>
-      {selection.hasStock && <div role="group" aria-label="تعداد محصول" className="flex items-center justify-between gap-2 text-label">
+    </div>
+  );
+}
+
+export function PurchaseOptions({ product, selection, sizeField, sizeGuide }: {
+  product: Product;
+  selection: Selection;
+  sizeField: Ref<HTMLFieldSetElement>;
+  sizeGuide?: ReactNode;
+}) {
+  return (
+    <div className="grid gap-3">
+      <VariantOptions product={product} selection={selection} sizeField={sizeField} sizeGuide={sizeGuide} />
+      {selection.hasStock && <div className="flex items-center justify-between gap-2 text-label">
         <span>تعداد</span>
-        <div className="flex w-fit items-center rounded-lg border border-control">
-          <IconButton label="کاهش تعداد انتخابی" disabled={selection.quantity <= 1} onClick={() => selection.setRequested(selection.quantity - 1)}><Minus size={16} aria-hidden="true" /></IconButton>
-          <output aria-label="تعداد انتخابی" className="min-w-6 text-center">{formatNumber(selection.quantity)}</output>
-          <IconButton label="افزایش تعداد انتخابی" disabled={selection.quantity >= selection.remaining} onClick={() => selection.setRequested(selection.quantity + 1)}><Plus size={16} aria-hidden="true" /></IconButton>
-        </div>
+        <QuantityControl quantity={selection.quantity} maximum={selection.remaining} onChange={selection.setRequested} />
       </div>}
     </div>
   );
