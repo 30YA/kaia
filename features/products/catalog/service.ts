@@ -3,8 +3,8 @@ import { searchProducts } from "../../search/search";
 import { isOnSale } from "../pricing";
 import { colors, sizes } from "../options";
 import { getCategories, getProducts } from "../service";
-import type { Product } from "../types";
-import { catalogPageSize, type CatalogQuery } from "./query";
+import type { CollectionId, Product } from "../types";
+import { catalogPageSize, emptyFilters, type CatalogQuery } from "./query";
 
 function filterProducts(products: readonly Product[], query: CatalogQuery) {
   const hasVariantFilter = query.color.length || query.size.length || query.inStock;
@@ -61,6 +61,12 @@ function getFilterOptions(products: readonly Product[]) {
 export function getProductCatalog(query: CatalogQuery) {
   const products = getProducts();
   return { ...queryProducts(products, query), availableFilters: getFilterOptions(products) };
+}
+
+export function getCollectionProducts(collection: CollectionId, limit = catalogPageSize) {
+  return queryProducts(getProducts(), {
+    ...emptyFilters, collection: [collection], q: "", sort: "default", view: "grid", page: 1,
+  }, limit);
 }
 
 export type CatalogResult = ReturnType<typeof getProductCatalog>;

@@ -16,8 +16,8 @@ export function Editorial() {
           <div className="p-5 wide:w-[55%] wide:p-10 xl:p-14">
             <BrandMark className="mb-3 w-16 text-campaign-accent" />
             <h2 id="about-title">داستان کایا</h2>
-            <p className="mt-3 max-w-[45ch] text-label leading-[1.95] text-footer-copy wide:text-base">کایا از دل طبیعت و کوه متولد شد؛ ترکیبی از سادگی، قدرت و اصالت، برای کسانی که مسیر خودشان را می‌سازند.</p>
-            <ArrowLink href="#values" className="action mt-4 border-footer-line hover:border-campaign-accent">جزئیات طراحی و پارچه</ArrowLink>
+            <p className="mt-3 max-w-[45ch] text-label leading-[1.95] text-footer-copy wide:text-base">کایا از طبیعت و کوه الهام می‌گیرد. سادگی، قدرت و اصالت برای کسانی که مسیر خودشان را می‌سازند.</p>
+            <ArrowLink href="/about" className="action mt-4 border-footer-line hover:border-campaign-accent">داستان کایا را بخوان</ArrowLink>
           </div>
         </div>
       </section>
@@ -45,15 +45,15 @@ export function Editorial() {
   );
 }
 
-export function NewsletterSection() {
+export function NewsletterSection({ editorial = false }: { editorial?: boolean }) {
   return (
     <section className="shell mt-section" aria-labelledby="newsletter-title">
       <div className="relative isolate grid items-center gap-4 overflow-clip rounded-panel border border-footer-line bg-campaign p-5 text-campaign-foreground wide:grid-cols-2 wide:gap-8 wide:p-9">
         <Image aria-hidden="true" src="/images/brand/v2/stitch.webp" alt="" fill className="-z-20 object-[50%_57%] opacity-35" sizes="(max-width: 640px) 94vw, 1336px" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [background-image:var(--campaign-gradient)]" />
         <div>
-          <h2 id="newsletter-title">از تازه‌های کایا باخبر شو.</h2>
-          <p className="mt-2 text-label text-footer-copy">از طرح‌های تازه، مجموعه‌ها و پیشنهادهای کایا باخبر شو.</p>
+          <h2 id="newsletter-title">{editorial ? "داستان‌های تازه کایا رو از دست نده." : "از تازه‌های کایا باخبر شو."}</h2>
+          <p className="mt-2 text-label text-footer-copy">{editorial ? "از مجموعه‌های جدید، داستان‌های طراحی و مطالب تازه باخبر شو." : "از طرح‌های تازه، مجموعه‌ها و پیشنهادهای کایا باخبر شو."}</p>
           <small id="newsletter-details" className="mt-1 block text-caption text-footer-copy">فرم نمایشی است و اطلاعات به سرور ارسال نمی‌شود.</small>
         </div>
         <Newsletter />

@@ -1,5 +1,8 @@
+import { cleanSearchTerm } from "../../search/text";
 import { categories, sizes } from "../options";
 import type { CategoryId, CollectionId, ColorId, ProductSize } from "../types";
+
+export { cleanSearchTerm };
 
 export const catalogPath = "/products";
 export const catalogPageSize = 8;
@@ -51,10 +54,6 @@ function values(params: CatalogParams, key: string) {
 function selection<T extends string>(params: CatalogParams, key: string, allowed: readonly T[], normalize = (item: string) => item.toLowerCase()) {
   const entries = new Set(values(params, key).flatMap((value) => value.split(",")).map((item) => normalize(item.trim())));
   return allowed.filter((id) => entries.has(id));
-}
-
-export function cleanSearchTerm(value: string) {
-  return value.trim().replace(/\s+/gu, " ").slice(0, 100);
 }
 
 function integer(value = "", grouped = false) {

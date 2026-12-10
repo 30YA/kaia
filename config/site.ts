@@ -18,8 +18,9 @@ export const navigation = [
   { label: "محصولات", href: catalogPath },
   { label: "تیشرت‌ها", href: catalogHref({ category: ["tees"] }) },
   { label: "هودی‌ها", href: catalogHref({ category: ["hoodies"] }) },
-  { label: "مجموعه‌ها", href: homeSection("collections") },
-  { label: "درباره کایا", href: homeSection("about") },
+  { label: "مجموعه‌ها", href: "/collections" },
+  { label: "داستان کایا", href: "/about" },
+  { label: "مجله", href: "/journal" },
 ];
 
 export const helpContent = {

@@ -1,3 +1,4 @@
+import { collectionHref } from "@/features/collections/location";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -44,7 +45,7 @@ export function Collections({ collections }: { collections: readonly Collection[
       <div className="grid gap-3 wide:grid-cols-2 wide:gap-card-gap">
         {collections.map(({ id, name, description, image }) => {
           const main = id === "nature";
-          return <Link key={id} href={catalogHref({ collection: [id] })} prefetch={false}
+          return <Link key={id} href={collectionHref(id)} prefetch={false}
             className={`${imageTile} ${main ? "min-h-64 wide:col-span-2 wide:min-h-[310px]" : "min-h-48 wide:min-h-60"} hover:border-campaign-accent`}>
             <Image className={`${tilePhoto} ${main ? "object-[center_46%]" : "object-[center_35%]"}`}
               src={main ? "/images/brand/v2/alpine.webp" : image.src}

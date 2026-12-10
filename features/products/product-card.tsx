@@ -25,7 +25,7 @@ function productBadge(product: ProductCardData, home: boolean) {
   return product.isBestSeller ? "پرفروش" : undefined;
 }
 
-export function ProductCard({ product, layout = "home" }: { product: ProductCardData; layout?: "home" | "catalog" | "list" }) {
+export function ProductCard({ product, layout = "home", imageSizes }: { product: ProductCardData; layout?: "home" | "catalog" | "list"; imageSizes?: string }) {
   const view = { kind: "product", id: product.id, name: product.name } as const;
   const href = productHref(product.slug);
   const list = layout === "list";
@@ -36,7 +36,7 @@ export function ProductCard({ product, layout = "home" }: { product: ProductCard
     <article className={`product-card group flex h-full min-w-0 flex-col overflow-clip rounded-panel border border-border bg-surface hover:border-control ${list ? "wide:grid wide:grid-cols-[minmax(120px,180px)_minmax(0,1fr)] wide:gap-5 wide:p-3" : ""}`}>
       <div className={`relative isolate aspect-4/5 overflow-clip bg-muted ${list ? "wide:rounded-lg" : ""}`}>
         <Image className="object-[50%_35%] motion-safe:transition-transform motion-safe:duration-[230ms] motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-within:scale-[1.03]"
-          src={product.image.src} alt={product.image.alt} fill sizes={list ? "(max-width: 640px) 48vw, 180px" : home ? homeImageSizes : catalogImageSizes} />
+          src={product.image.src} alt={product.image.alt} fill sizes={imageSizes ?? (list ? "(max-width: 640px) 48vw, 180px" : home ? homeImageSizes : catalogImageSizes)} />
         <Link href={href} prefetch={false} aria-label={`جزئیات ${product.name}`} className="absolute inset-0 focus-visible:-outline-offset-4" />
         {badge && <span className="pointer-events-none absolute start-2 top-2 rounded-md bg-campaign-button px-2 py-0.5 text-caption font-bold text-campaign-button-foreground">{badge}</span>}
         <WishlistButton id={product.id} name={product.name} className="absolute! end-1.5 top-1.5 rounded-full! bg-image-button text-image-button-text hover:bg-image-button! hover:text-image-accent aria-pressed:text-image-accent wide:end-2 wide:top-2" />

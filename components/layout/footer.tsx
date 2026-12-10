@@ -28,7 +28,7 @@ export function Footer() {
           <Link href={catalogHref({ sort: "newest" })} prefetch={false}>تازه‌ها</Link>
           <Link href={catalogHref({ category: ["tees"] })} prefetch={false}>تیشرت‌ها</Link>
           <Link href={catalogHref({ category: ["hoodies"] })} prefetch={false}>هودی‌ها</Link>
-          <a href={homeSection("collections")}>مجموعه‌ها</a>
+          <Link href="/collections" prefetch={false}>مجموعه‌ها</Link>
           <a href={homeSection("newsletter-title")}>خبرنامه</a>
         </div>
         <div className={footerLinks}>
@@ -39,7 +39,9 @@ export function Footer() {
         </div>
         <div className={footerLinks}>
           <h2>درباره کایا</h2>
-          <a href={homeSection("about")}>داستان ما</a><a href={homeSection("values")}>پارچه و طراحی</a>
+          <Link href="/about" prefetch={false}>داستان ما</Link>
+          <Link href="/about#craftsmanship" prefetch={false}>پارچه و طراحی</Link>
+          <Link href="/journal" prefetch={false}>مجله کایا</Link>
           <PanelTrigger label="ارتباط با ما" view={{ kind: "help", topic: "contact" }} className="inline-flex items-center gap-2">ارتباط با ما <ArrowLeft size={16} aria-hidden="true" /></PanelTrigger>
         </div>
       </div>
