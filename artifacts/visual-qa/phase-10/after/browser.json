@@ -1,0 +1,902 @@
+{
+  "engine": "chromium",
+  "version": "158.0.8127.108",
+  "overflow": [],
+  "faults": [],
+  "status": [
+    {
+      "route": "/",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/products",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/cart",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/checkout",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/checkout/result",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/collections",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/journal",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/support",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/faq",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/size-guide",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/shipping",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/returns",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/terms",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/missing-kaia-page",
+      "theme": "dark",
+      "status": 404
+    },
+    {
+      "route": "/account",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/orders",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/orders/00000000-0000-4000-8000-000000007104",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/wishlist",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/addresses",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/profile",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/reviews",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/notifications",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/settings",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/support",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/support/new",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/support/00000000-0000-4000-8000-000000008501",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/cart",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/checkout",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/checkout/result",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/collections",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/journal",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/support",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/faq",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/size-guide",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/shipping",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/returns",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/terms",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/missing-kaia-page",
+      "theme": "light",
+      "status": 404
+    },
+    {
+      "route": "/account",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/orders",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/orders/00000000-0000-4000-8000-000000007104",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/wishlist",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/addresses",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/profile",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/reviews",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/notifications",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/settings",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/support",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/support/new",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/support/00000000-0000-4000-8000-000000008501",
+      "theme": "light",
+      "status": 200
+    }
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/products",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/products",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/cart",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/cart",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/auth",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/auth",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/account",
+      "theme": "dark",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/account",
+      "theme": "dark",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/cart",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/cart",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/auth",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/auth",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/support",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/account",
+      "theme": "light",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/account",
+      "theme": "light",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "runs": {
+    "/": [
+      {
+        "lcpMs": 1032,
+        "cls": 0.014958005718563237,
+        "blockingMs": 94,
+        "fcpMs": 876,
+        "transferBytes": 432786,
+        "jsBytes": 171154,
+        "imageBytes": 124700,
+        "requests": 28
+      },
+      {
+        "lcpMs": 1024,
+        "cls": 0.014958005718563237,
+        "blockingMs": 57,
+        "fcpMs": 864,
+        "transferBytes": 432786,
+        "jsBytes": 171154,
+        "imageBytes": 124700,
+        "requests": 28
+      },
+      {
+        "lcpMs": 1024,
+        "cls": 0.014958005718563237,
+        "blockingMs": 56,
+        "fcpMs": 856,
+        "transferBytes": 432786,
+        "jsBytes": 171154,
+        "imageBytes": 124700,
+        "requests": 28
+      }
+    ],
+    "/products": [
+      {
+        "lcpMs": 876,
+        "cls": 0.0020178768588534133,
+        "blockingMs": 74,
+        "fcpMs": 848,
+        "transferBytes": 437441,
+        "jsBytes": 182672,
+        "imageBytes": 106450,
+        "requests": 31
+      },
+      {
+        "lcpMs": 864,
+        "cls": 0.0023172680273073377,
+        "blockingMs": 61,
+        "fcpMs": 864,
+        "transferBytes": 437441,
+        "jsBytes": 182672,
+        "imageBytes": 106450,
+        "requests": 31
+      },
+      {
+        "lcpMs": 836,
+        "cls": 0.0023172680273073377,
+        "blockingMs": 60,
+        "fcpMs": 836,
+        "transferBytes": 437440,
+        "jsBytes": 182672,
+        "imageBytes": 106450,
+        "requests": 31
+      }
+    ],
+    "/products/moonrise": [
+      {
+        "lcpMs": 820,
+        "cls": 0.0022676511748777155,
+        "blockingMs": 66,
+        "fcpMs": 820,
+        "transferBytes": 356221,
+        "jsBytes": 180509,
+        "imageBytes": 38250,
+        "requests": 26
+      },
+      {
+        "lcpMs": 840,
+        "cls": 0.0022676511748777155,
+        "blockingMs": 66,
+        "fcpMs": 840,
+        "transferBytes": 356221,
+        "jsBytes": 180509,
+        "imageBytes": 38250,
+        "requests": 26
+      },
+      {
+        "lcpMs": 840,
+        "cls": 0.0022676511748777155,
+        "blockingMs": 64,
+        "fcpMs": 840,
+        "transferBytes": 356221,
+        "jsBytes": 180509,
+        "imageBytes": 38250,
+        "requests": 26
+      }
+    ],
+    "/cart": [
+      {
+        "lcpMs": 2068,
+        "cls": 0.019827028044853794,
+        "blockingMs": 56,
+        "fcpMs": 844,
+        "transferBytes": 405006,
+        "jsBytes": 219333,
+        "imageBytes": 43448,
+        "requests": 35
+      },
+      {
+        "lcpMs": 2056,
+        "cls": 0.019827028044853794,
+        "blockingMs": 55,
+        "fcpMs": 848,
+        "transferBytes": 405006,
+        "jsBytes": 219333,
+        "imageBytes": 43448,
+        "requests": 35
+      },
+      {
+        "lcpMs": 2068,
+        "cls": 0.019827028044853794,
+        "blockingMs": 58,
+        "fcpMs": 828,
+        "transferBytes": 405006,
+        "jsBytes": 219333,
+        "imageBytes": 43448,
+        "requests": 35
+      }
+    ],
+    "/checkout": [
+      {
+        "lcpMs": 2112,
+        "cls": 0.00047951320617064034,
+        "blockingMs": 56,
+        "fcpMs": 840,
+        "transferBytes": 343547,
+        "jsBytes": 211905,
+        "imageBytes": 0,
+        "requests": 27
+      },
+      {
+        "lcpMs": 2092,
+        "cls": 0.00047951320617064034,
+        "blockingMs": 56,
+        "fcpMs": 832,
+        "transferBytes": 343547,
+        "jsBytes": 211905,
+        "imageBytes": 0,
+        "requests": 27
+      },
+      {
+        "lcpMs": 2096,
+        "cls": 0.00047951320617064034,
+        "blockingMs": 53,
+        "fcpMs": 840,
+        "transferBytes": 343547,
+        "jsBytes": 211905,
+        "imageBytes": 0,
+        "requests": 27
+      }
+    ],
+    "/auth": [
+      {
+        "lcpMs": 1760,
+        "cls": 0,
+        "blockingMs": 54,
+        "fcpMs": 832,
+        "transferBytes": 330790,
+        "jsBytes": 185775,
+        "imageBytes": 16430,
+        "requests": 23
+      },
+      {
+        "lcpMs": 1748,
+        "cls": 0,
+        "blockingMs": 53,
+        "fcpMs": 848,
+        "transferBytes": 330790,
+        "jsBytes": 185775,
+        "imageBytes": 16430,
+        "requests": 23
+      },
+      {
+        "lcpMs": 1756,
+        "cls": 0,
+        "blockingMs": 55,
+        "fcpMs": 852,
+        "transferBytes": 330790,
+        "jsBytes": 185775,
+        "imageBytes": 16430,
+        "requests": 23
+      }
+    ],
+    "/account": [
+      {
+        "lcpMs": 2456,
+        "cls": 0.036526356188004615,
+        "blockingMs": 55,
+        "fcpMs": 864,
+        "transferBytes": 384038,
+        "jsBytes": 198337,
+        "imageBytes": 56476,
+        "requests": 37
+      },
+      {
+        "lcpMs": 2456,
+        "cls": 0.036526356188004615,
+        "blockingMs": 61,
+        "fcpMs": 852,
+        "transferBytes": 384038,
+        "jsBytes": 198337,
+        "imageBytes": 56476,
+        "requests": 37
+      },
+      {
+        "lcpMs": 2464,
+        "cls": 0.036526356188004615,
+        "blockingMs": 56,
+        "fcpMs": 852,
+        "transferBytes": 384038,
+        "jsBytes": 198337,
+        "imageBytes": 56476,
+        "requests": 37
+      }
+    ],
+    "/collections/nature": [
+      {
+        "lcpMs": 1152,
+        "cls": 0.029688357147361743,
+        "blockingMs": 59,
+        "fcpMs": 844,
+        "transferBytes": 429406,
+        "jsBytes": 170908,
+        "imageBytes": 97024,
+        "requests": 24
+      },
+      {
+        "lcpMs": 1132,
+        "cls": 0.029688357147361743,
+        "blockingMs": 62,
+        "fcpMs": 860,
+        "transferBytes": 429406,
+        "jsBytes": 170908,
+        "imageBytes": 97024,
+        "requests": 24
+      },
+      {
+        "lcpMs": 1140,
+        "cls": 0.029688357147361743,
+        "blockingMs": 59,
+        "fcpMs": 860,
+        "transferBytes": 429406,
+        "jsBytes": 170908,
+        "imageBytes": 97024,
+        "requests": 24
+      }
+    ],
+    "/journal/minimal-style-guide": [
+      {
+        "lcpMs": 848,
+        "cls": 0.003829932613549123,
+        "blockingMs": 59,
+        "fcpMs": 848,
+        "transferBytes": 321125,
+        "jsBytes": 172685,
+        "imageBytes": 0,
+        "requests": 20
+      },
+      {
+        "lcpMs": 844,
+        "cls": 0.003829932613549123,
+        "blockingMs": 56,
+        "fcpMs": 844,
+        "transferBytes": 321125,
+        "jsBytes": 172685,
+        "imageBytes": 0,
+        "requests": 20
+      },
+      {
+        "lcpMs": 864,
+        "cls": 0.003829932613549123,
+        "blockingMs": 58,
+        "fcpMs": 864,
+        "transferBytes": 321125,
+        "jsBytes": 172685,
+        "imageBytes": 0,
+        "requests": 20
+      }
+    ],
+    "/support": [
+      {
+        "lcpMs": 832,
+        "cls": 0.030915726139789122,
+        "blockingMs": 55,
+        "fcpMs": 832,
+        "transferBytes": 308999,
+        "jsBytes": 169866,
+        "imageBytes": 0,
+        "requests": 25
+      },
+      {
+        "lcpMs": 840,
+        "cls": 0.030915726139789122,
+        "blockingMs": 54,
+        "fcpMs": 840,
+        "transferBytes": 308999,
+        "jsBytes": 169866,
+        "imageBytes": 0,
+        "requests": 25
+      },
+      {
+        "lcpMs": 836,
+        "cls": 0.030915726139789122,
+        "blockingMs": 54,
+        "fcpMs": 836,
+        "transferBytes": 308999,
+        "jsBytes": 169866,
+        "imageBytes": 0,
+        "requests": 25
+      }
+    ]
+  }
+}

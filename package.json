@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsc --project tests/tsconfig.json && node --test .next/unit/tests/*.test.js"
+    "test": "tsc --project tests/tsconfig.json && node --test .next/unit/tests/*.test.js",
+    "test:integration": "tsc --project tests/tsconfig.json && node --test .next/unit/tests/checkout.test.js .next/unit/tests/account.test.js .next/unit/tests/support.test.js",
+    "test:e2e": "node tests/browser/phase-07.mjs && node tests/browser/phase-07-regressions.mjs && node tests/browser/phase-08.mjs && node tests/browser/phase-09.mjs && node tests/browser/phase-10-commerce.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",

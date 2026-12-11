@@ -1,0 +1,9 @@
+# Mock-to-API migration
+
+1. Confirm identifier mappings, currency conversion, pagination, session transport and error codes against the [draft API](api-contracts.md). Use type-safe service adapters and runtime validation at ingress.
+2. Start with catalog/editorial reads at `products/service`, `products/catalog/service`, `collections/service`, `journal/service`, `brand/service` and `help-center/service`. Preserve canonical query URLs, status codes, generated metadata and route caching. Replace the client panel's catalog import with bounded search and detail reads.
+3. Replace `auth/repository`, restore/guard logic and mock challenge handling with server-validated sessions. Separate public cached content from private reads. Treat current demo sessions, registrations and purchase data as disposable.
+4. Introduce revisioned carts and authoritative quote creation. Reconcile anonymous carts with an explicit sign-in merge policy. Replace checkout's catalog projection with quote and availability contracts. Keep pricing feedback provisional until the server confirms.
+5. Wire payment initiation, verification and order creation together in a provider test environment. Verify retries, ambiguous timeouts, concurrent requests, expired quotes, webhook replays, reconciliation and settlement before any rollout.
+6. Replace account, reviews, notifications, addresses and support fixtures after identity and order contracts stabilize. Keep user ownership derived from the session at every boundary. Confirm privacy, staff policies and retention before enabling real data entry.
+7. Launch only after [commercial acceptance criteria](../release/launch-blockers.md) are met. Release and rollback tooling are infrastructure decisions. The integrated QA suite must verify private responses, API failures, history and both authenticated and guest checkout.

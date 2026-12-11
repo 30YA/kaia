@@ -4,6 +4,8 @@ import { BestSellers, Catalog, Categories, Collections } from "@/features/home/s
 import { getCollections } from "@/features/collections/service";
 import { getProducts } from "@/features/products/service";
 
+export const metadata: Metadata = siteIndexing.url ? { alternates: { canonical: "/" } } : {};
+
 export default function Home() {
   const collections = getCollections();
   const products = getProducts();
@@ -21,3 +23,5 @@ export default function Home() {
     </>
   );
 }
+import type { Metadata } from "next";
+import { siteIndexing } from "@/config/site-metadata";

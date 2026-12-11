@@ -12,29 +12,13 @@ import { discountPercent } from "../pricing";
 import { useProductSelection } from "../use-product-selection";
 import { detailColumns } from "./product-detail-layout";
 import { ProductGallery } from "./product-gallery";
+import { SizeGuideTable } from "./size-guide";
 import type { SizeGuide } from "./content";
 
 function SizeGuideDialog({ guide, close }: { guide: SizeGuide; close: () => void }) {
   return (
     <Modal title="راهنمای سایز" mode="dialog" viewKey="size-guide" onClose={close}>
-      <p className="text-label text-muted-foreground">اعداد این جدول نمونه‌اند و اندازه‌های تأییدشدهٔ محصول نیستند.</p>
-      <p className="mt-2 text-label">لباس را روی سطح صاف پهن کن. عرض سینه را از زیر بغل تا زیر بغل و قد را از کنار یقه تا لبهٔ پایین بگیر.</p>
-      <p className="mt-1 text-label">{guide.fit}</p>
-      <table className="mt-4 w-full table-fixed border-collapse text-center text-caption sm:text-label">
-        <caption className="caption-top pb-2 text-start font-bold text-accent">اندازه‌های لباس به سانتی‌متر</caption>
-        <thead className="bg-muted">
-          <tr>{["سایز", "عرض سینه", "قد لباس", "عرض سرشانه", "طول آستین"].map((label) =>
-            <th key={label} scope="col" className="border-b border-control px-1 py-2">{label}</th>)}</tr>
-        </thead>
-        <tbody>
-          {guide.measurements.map((row) => (
-            <tr key={row.size} className="border-b border-border">
-              <th scope="row" className="p-2"><bdi>{row.size}</bdi></th>
-              {[row.chest, row.length, row.shoulder, row.sleeve].map((measure, index) => <td key={index} className="px-1 py-2">{formatNumber(measure)}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <SizeGuideTable guide={guide} />
     </Modal>
   );
 }

@@ -2,7 +2,6 @@
 
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
-import { helpContent } from "@/config/site";
 import { toastRegion } from "@/components/ui/toast";
 import { Modal } from "@/components/ui/modal";
 import { ShopContext, type ShopView } from "@/features/products/panel-trigger";
@@ -19,10 +18,6 @@ const panelTitles = {
 function panelFor(view: ShopView) {
   switch (view.kind) {
     case "menu": return { title: "منوی کایا", content: <MobileMenu /> };
-    case "help": {
-      const { title, body } = helpContent[view.topic];
-      return { title, content: <p className="text-muted-foreground">{body}</p> };
-    }
     default:
       return {
         title: view.kind === "product" ? view.name : panelTitles[view.kind],

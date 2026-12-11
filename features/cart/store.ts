@@ -4,6 +4,7 @@ import { persist, type PersistStorage } from "zustand/middleware";
 import { evaluateCoupon, normalizeCoupon } from "../promotions/coupons";
 import { cartItemKey, replaceVariant, sanitizeCart, settleOrderCart, setProductQuantity, updateProductQuantity, type CartItem, type CartProduct, type PricingProduct } from "./model";
 import { resolveCart, summarizeCart } from "./pricing";
+import { cartStorageKey, cartStorageVersion, decodeCartStorage } from "./persistence";
 
 interface CartData {
   items: readonly CartItem[];
@@ -23,13 +24,12 @@ interface CartStore extends CartData {
   removeDiscount: () => void;
 }
 
-export const cartStorageKey = "kaia-cart";
-const cartStorageVersion = 2;
+let hasUnsavedCart = false;
 
 const storage: PersistStorage<CartData> = {
   getItem(name) {
     try {
-      return JSON.parse(localStorage.getItem(name) ?? "null");
+      return decodeCartStorage(localStorage.getItem(name));
     } catch {
       return null;
     }
@@ -37,8 +37,9 @@ const storage: PersistStorage<CartData> = {
   setItem(name, value) {
     try {
       localStorage.setItem(name, JSON.stringify(value));
+      hasUnsavedCart = false;
     } catch {
-      // The cart remains usable in memory if browser storage is blocked or full.
+      hasUnsavedCart = true;
     }
   },
   removeItem(name) {
@@ -90,7 +91,6 @@ export const useCart = create<CartStore>()(persist((set, get) => ({
   version: cartStorageVersion,
   storage,
   partialize: ({ items, couponCode, settledOrderIds }) => ({ items, couponCode, settledOrderIds }),
-  migrate: sanitizeCart,
   merge: (saved, current) => ({ ...current, ...sanitizeCart(saved) }),
 }));
 
@@ -104,20 +104,22 @@ export function useCartHydrated() {
   return useSyncExternalStore(subscribeToHydration, useCart.persist.hasHydrated, () => false);
 }
 
+export function refreshCartFromStorage() {
+  if (!hasUnsavedCart) return useCart.persist.rehydrate();
+}
+
 export function readCheckoutCart() {
-  const raw = localStorage.getItem(cartStorageKey);
-  if (raw === null) return sanitizeCart(null);
-  const { state, version } = JSON.parse(raw);
-  if (!state || !Array.isArray(state.items) || (version !== undefined && ![0, 1, cartStorageVersion].includes(version))) {
-    throw new Error("Invalid cart storage");
-  }
-  return sanitizeCart(state);
+  if (hasUnsavedCart) throw new Error("Cart changes could not be saved");
+  return decodeCartStorage(localStorage.getItem(cartStorageKey))?.state ?? sanitizeCart(null);
 }
 
 export function synchronizePurchasedCart(order: { id: string; items: readonly CartItem[] }) {
-  const current = readCheckoutCart();
+  // An existing receipt can be displayed even if a later cart edit could not be saved.
+  const current = decodeCartStorage(localStorage.getItem(cartStorageKey))?.state ?? sanitizeCart(null);
   const next = settleOrderCart(current, order);
+  if (next === current) return;
+  if (hasUnsavedCart) throw new Error("Cart changes could not be saved");
   // Persist the line updates and receipt marker together before updating live state.
-  if (next !== current) localStorage.setItem(cartStorageKey, JSON.stringify({ state: next, version: cartStorageVersion }));
+  localStorage.setItem(cartStorageKey, JSON.stringify({ state: next, version: cartStorageVersion }));
   return useCart.persist.rehydrate();
 }

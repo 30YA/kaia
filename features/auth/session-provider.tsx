@@ -5,6 +5,7 @@ import type { AuthState, SignedIn } from "./model";
 import { getCurrentSession, logout } from "./repository";
 
 import { useAddressSession } from "../addresses/store";
+import { clearSupportSession } from "../support/store";
 import { useReviewSession } from "../reviews/store";
 import { normalizeDisplayName } from "../profile/service";
 
@@ -56,6 +57,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (useAddressSession.getState().data?.sessionId !== sessionId) useAddressSession.setState({ data: undefined });
     if (useReviewSession.getState().data?.sessionId !== sessionId) useReviewSession.setState({ data: undefined });
+    clearSupportSession(sessionId);
   }, [sessionId]);
 
   function updateDisplayName(value: string) {
@@ -69,6 +71,7 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
   function signOut() {
     try {
       logout(sessionStorage);
+      clearSupportSession();
       setAuth({ status: "anonymous" });
       return true;
     } catch {

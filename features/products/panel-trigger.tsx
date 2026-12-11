@@ -2,12 +2,10 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import { IconButton } from "@/components/ui/primitives";
-import type { HelpTopic } from "@/config/site";
 
 export type ShopView =
   | { kind: "cart" } | { kind: "wishlist" } | { kind: "search" } | { kind: "menu" }
-  | { kind: "product"; id: string; name: string }
-  | { kind: "help"; topic: HelpTopic };
+  | { kind: "product"; id: string; name: string };
 
 interface ShopActions {
   open: (view: ShopView, source?: HTMLElement) => void;

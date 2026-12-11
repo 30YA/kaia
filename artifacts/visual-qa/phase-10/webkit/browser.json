@@ -1,0 +1,397 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "overflow": [],
+  "faults": [
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/privacy?_rsc=2HRt9CefOuYEM0YD due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/auth?_rsc=a9SfMu19TJ9B7DdQ due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/auth?_rsc=xkeqQUVOyY5lj_hf due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/shipping?_rsc=PFPSEAfAEb5CJEKy due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/returns?_rsc=RoaLVUlPUEJKthue due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/faq?_rsc=w5DYkzPVjOHcybcT due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/shipping?_rsc=PFPSEAfAEb5CJEKy due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/returns?_rsc=RoaLVUlPUEJKthue due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/faq?_rsc=w5DYkzPVjOHcybcT due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/support?_rsc=FgQLZy1oq_jaN2hZ due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/contact?_rsc=6zkBxlVW7GO6v5-G due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/account/orders?_rsc=uTtGyJpeit1LAVk6 due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/terms?_rsc=nn66AMM1EDher97U due to access control checks."
+    },
+    {
+      "route": "/auth",
+      "message": "/127.0.0.1:3111/privacy?_rsc=FAoZ9AvQxdNaHwIp due to access control checks."
+    }
+  ],
+  "status": [
+    {
+      "route": "/",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/products",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/cart",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/checkout",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/checkout/result",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/collections",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/journal",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/support",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/faq",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/size-guide",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/shipping",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/returns",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/terms",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/missing-kaia-page",
+      "theme": "dark",
+      "status": 404
+    },
+    {
+      "route": "/account",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/orders",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/orders/00000000-0000-4000-8000-000000007104",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/wishlist",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/addresses",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/profile",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/reviews",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/notifications",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/settings",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/support",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/support/new",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/account/support/00000000-0000-4000-8000-000000008501",
+      "theme": "dark",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/products/moonrise",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/cart",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/checkout",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/checkout/result",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/auth",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/collections",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/collections/nature",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/journal",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/journal/minimal-style-guide",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/support",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/faq",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/size-guide",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/shipping",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/returns",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/terms",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/missing-kaia-page",
+      "theme": "light",
+      "status": 404
+    },
+    {
+      "route": "/account",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/orders",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/orders/00000000-0000-4000-8000-000000007104",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/wishlist",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/addresses",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/profile",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/reviews",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/notifications",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/settings",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/support",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/support/new",
+      "theme": "light",
+      "status": 200
+    },
+    {
+      "route": "/account/support/00000000-0000-4000-8000-000000008501",
+      "theme": "light",
+      "status": 200
+    }
+  ],
+  "accessibility": [],
+  "runs": {}
+}

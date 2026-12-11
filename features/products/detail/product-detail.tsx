@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ChevronDown, ChevronLeft, Compass, List, MessageCircle, PackageCheck, Shirt, Truck } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/ui/brand";
-import { helpContent } from "@/config/site";
 import { getCollections } from "@/features/collections/service";
 import { RecentlyViewed } from "@/features/recently-viewed/recently-viewed";
 import { catalogHref } from "../catalog/query";
@@ -71,6 +70,7 @@ function ProductInformation({ product }: { product: Product }) {
           <li key={name} className="grid content-start justify-items-center gap-1.5 px-1"><Icon size={20} className="text-accent" strokeWidth={1.5} aria-hidden="true" />{name}</li>
         ))}
       </ul>
+      <Link href={`/size-guide?type=${product.categoryId}`} className="inline-flex min-h-touch items-center text-label text-accent underline">راهنمای عمومی سایزبندی</Link>
       <section aria-label="اطلاعات محصول" className="mt-4 border-t border-border">
         <ProductDisclosure title="مشخصات محصول" icon={<List size={18} />}>
           {information && <p className="mb-2">مشخصات نمونهٔ این محصول</p>}
@@ -85,7 +85,13 @@ function ProductInformation({ product }: { product: Product }) {
           <p>راهنمای نمونه برای این لباس. دستور روی لیبل لباس اولویت دارد.</p>
           <ul className="mt-2 list-disc space-y-1 ps-5">{(information?.care ?? sampleCare[product.categoryId]).map((line) => <li key={line}>{line}</li>)}</ul>
         </ProductDisclosure>
-        <ProductDisclosure title={helpContent.shipping.title} icon={<Truck size={18} />}>{helpContent.shipping.body}</ProductDisclosure>
+        <ProductDisclosure title="ارسال و بازگشت کالا" icon={<Truck size={18} />}>
+          <p>هزینه و زمان ارسال آزمایشی به مقصد و روش انتخاب‌شده بستگی دارد.</p>
+          <div className="flex flex-wrap gap-x-4">
+            <Link href="/shipping" className="inline-flex min-h-touch items-center text-accent underline">ارسال و تحویل</Link>
+            <Link href="/returns" className="inline-flex min-h-touch items-center text-accent underline">بازگشت و تعویض</Link>
+          </div>
+        </ProductDisclosure>
         <ProductDisclosure title="نظرات" icon={<MessageCircle size={18} />}>هنوز نظری برای این محصول ثبت نشده است.</ProductDisclosure>
       </section>
     </>

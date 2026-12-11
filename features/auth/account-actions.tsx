@@ -43,7 +43,8 @@ export function LogoutAction({ onLogout, className = "" }: { onLogout?: () => vo
   );
 }
 
-const headerLinks = [0, 1, 2, 3, 7].map((index) => accountNavigation[index]);
+const headerPaths = new Set(["/account", "/account/orders", "/account/wishlist", "/account/addresses", "/account/support", "/account/settings"]);
+const headerLinks = accountNavigation.filter(({ href }) => headerPaths.has(href));
 
 const menuActionClass = "flex min-h-touch items-center gap-2 rounded-[calc(var(--radius)-3px)] px-2.5 text-start text-label hover:bg-hover";
 

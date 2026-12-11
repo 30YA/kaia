@@ -33,7 +33,7 @@ export function AccountOverview() {
     <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr_auto]">
       <div className="min-w-0 xl:col-start-2 xl:row-start-1"><ProfileSummary user={auth.user} /></div>
       <nav aria-label="دسترسی سریع حساب" className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:col-span-2 xl:row-start-3">
-        {accountNavigation.slice(1, 5).map(({ href, label, icon: Icon }) => <Link key={href} href={href} className="flex min-h-14 min-w-0 items-center gap-2 rounded-panel border border-border bg-surface px-2.5 text-label hover:border-control hover:bg-hover">
+        {accountNavigation.slice(1, 5).map(({ href, label, icon: Icon }) => <Link key={href} href={href} prefetch={false} className="flex min-h-14 min-w-0 items-center gap-2 rounded-panel border border-border bg-surface px-2.5 text-label hover:border-control hover:bg-hover">
           <Icon className="shrink-0 text-accent" size={18} aria-hidden="true" />{label}
         </Link>)}
       </nav>

@@ -200,6 +200,10 @@ export function OrderDetail({ id }: { id: string }) {
             <div><dt>وضعیت پرداخت</dt><dd>{paymentLabels[order.paymentStatus]}</dd></div>
           </dl>
         </section>
+        <section className={`${accountCard} grid gap-3`}>
+          <h2 className="text-lg">نیاز به راهنمایی درباره این سفارش داری؟</h2>
+          <Link href={`/account/support/new?orderId=${encodeURIComponent(order.id)}`} className={`${accountButton} justify-self-start`}>ثبت درخواست پشتیبانی</Link>
+        </section>
         <section className={`${accountCard} grid gap-2 text-label`}>
           <h2 className="text-lg">اطلاعات ارسال</h2>
           <p>{order.shippingMethod.title}{order.status !== "cancelled" && ` · ${order.shippingMethod.eta}`}</p>

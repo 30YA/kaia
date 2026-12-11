@@ -1,0 +1,16 @@
+# Phase 10 issue register
+
+Priority order is commerce and account correctness, storage recovery, then discoverability and verification. Issue evidence comes from storefront behavior, source inspection and fixture results.
+
+| ID | Priority | Area | Evidence and impact | Remediation |
+| --- | --- | --- | --- | --- |
+| KAIA-01 | P0 | Cart and checkout | The cart hydrator handles malformed storage as an empty cart, while checkout independently parses the same value and throws. The storefront can present different states for the same persisted cart. Cart edits can fail to persist while checkout uses persisted pricing, and a mismatch refresh could discard memory-only edits. | Share the persistence parser, preserve unsaved edits after a failed write and block payment against stale persisted state. Verify clean and malformed storage with fixtures. |
+| KAIA-02 | P1 | Account isolation | The checkout result retained its last loaded order in component state and checked only the attempt ID before rendering. Auth transitions could briefly retain the prior result. | Key result state to its identity boundary and unmount private local state across account changes. |
+| KAIA-03 | P1 | Wishlist hydration | The persisted wishlist merged arbitrary stored fields into the store. Malformed saved IDs could crash rendering and actions. | Filter and deduplicate stored product IDs and keep methods from the live store. Verify malformed storage and reset behavior. |
+| KAIA-04 | P1 | Checkout review | The review total could change after another tab edited the cart. The notice appeared, but the submit gate compared the persisted quote with the already changed screen quote. | Require a newly reviewed fingerprint before opening payment. |
+| KAIA-05 | P2 | Technical SEO | No generated sitemap or robots route. Malformed `KAIA_SITE_URL` reached the root layout's URL constructor. | Centralize validated configuration and use it for crawler routes. Verify demo defaults. |
+| KAIA-06 | P2 | Background transfer | The populated account and cart sit alongside several links eligible for automatic prefetch. The production baseline transferred 43 and 35 requests respectively at the mobile fixture. | Skip prefetch for secondary cart help and account navigation destinations. Compare request counts and transfer. |
+| KAIA-07 | P1 | Commercial release | Identity, authorization, orders and payments are mock/browser-owned. They have no transactional, server-side security boundary. | External blocker. See the backend and release documents. |
+| KAIA-08 | P1 | Cart accessibility | Axe found a serious label-content-name mismatch for the move-to-wishlist action in both themes and widths. Speech input users could not rely on the visible label. | Begin the accessible name with the visible action and append the product name. |
+| KAIA-09 | P2 | Account accessibility | Axe found duplicate unnamed complementary landmarks at desktop widths. | Name the account navigation landmark from its visible heading. |
+| KAIA-10 | P2 | Response headers | The default responses exposed the framework header and had no explicit frame, MIME or referrer controls. | Add targeted response headers and verify behavior on production responses. |

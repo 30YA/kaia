@@ -7,7 +7,7 @@ import { QuickView } from "@/features/products/quick-view";
 import { getProducts } from "@/features/products/service";
 import type { ShopView } from "@/features/products/panel-trigger";
 
-export function ShopProductPanel({ view }: { view: Exclude<ShopView, { kind: "menu" } | { kind: "help" }> }) {
+export function ShopProductPanel({ view }: { view: Exclude<ShopView, { kind: "menu" }> }) {
   const products = getProducts();
   switch (view.kind) {
     case "cart": return <CartPanel products={products} />;

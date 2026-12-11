@@ -16,4 +16,9 @@ export const useWishlist = create<WishlistStore>()(persist((set) => ({
 }), {
   name: "kaia-wishlist",
   partialize: ({ ids }) => ({ ids }),
+  merge(saved, current) {
+    if (!saved || typeof saved !== "object" || !("ids" in saved) || !Array.isArray(saved.ids)) return current;
+    const ids = saved.ids.filter((id): id is string => typeof id === "string" && id.trim().length > 0);
+    return { ...current, ids: [...new Set(ids)] };
+  },
 }));

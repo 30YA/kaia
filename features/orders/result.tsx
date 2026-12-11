@@ -79,18 +79,24 @@ const copy = {
 
 export function OrderResult() {
   const { auth } = useAuthSession();
-  const userId = auth.status === "authenticated" ? auth.user.id : undefined;
   const search = useSearchParams();
   const attempt = search.get("attempt");
+  if (auth.status === "initializing") return <ResultSkeleton />;
+  const userId = auth.status === "authenticated" ? auth.user.id : undefined;
+  const sessionKey = auth.status === "authenticated" ? auth.session.sessionId : auth.status;
+  return <ScopedOrderResult key={JSON.stringify([sessionKey, attempt])} attempt={attempt} userId={userId} />;
+}
+
+function ScopedOrderResult({ attempt, userId }: { attempt: string | null; userId?: string }) {
   const [, setDraft] = useCheckoutDraft();
-  const [loaded, setLoaded] = useState<{ attempt: string | null; result: Result }>();
+  const [result, setResult] = useState<Result>();
   const [retry, setRetry] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (auth.status === "initializing") return;
     let current = true;
     withCheckoutLock<Result>(async () => {
+      if (!current) return { type: "missing" };
       const record = getPaymentResult(localStorage, attempt);
       if (!record) return { type: "missing" };
       if (record.attempt.status === "success" && record.order) {
@@ -104,18 +110,17 @@ export function OrderResult() {
     }).then((result) => {
       if (!current) return;
       if (result.type === "success") setDraft(resetCheckoutDraft());
-      setLoaded({ attempt, result });
+      setResult(result);
       requestAnimationFrame(() => { if (current) titleRef.current?.focus({ preventScroll: true }); });
     }).catch(() => {
       if (!current) return;
-      setLoaded({ attempt, result: { type: "storage" } });
+      setResult({ type: "storage" });
       requestAnimationFrame(() => { if (current) titleRef.current?.focus({ preventScroll: true }); });
     });
     return () => { current = false; };
-  }, [attempt, auth.status, retry, setDraft, userId]);
+  }, [attempt, retry, setDraft, userId]);
 
-  if (!loaded || loaded.attempt !== attempt) return <ResultSkeleton />;
-  const { result } = loaded;
+  if (!result) return <ResultSkeleton />;
   const { title, description, icon: Icon } = copy[result.type];
   return (
     <section className={`${resultLayoutClass} ${result.type === "success" ? "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[url(/images/brand/v2/contours.svg)] before:bg-[length:min(1100px,100%)_auto] before:bg-top before:bg-no-repeat before:opacity-[.24]" : ""}`} aria-labelledby="checkout-result-heading">
@@ -133,7 +138,7 @@ export function OrderResult() {
         {result.type === "success" ? <Success order={result.order} /> : (
           <div className={resultActionsClass}>
             {result.type === "storage" ? (
-              <button type="button" className="action action-primary" onClick={() => { setLoaded(undefined); setRetry(retry + 1); }}>تلاش دوباره</button>
+              <button type="button" className="action action-primary" onClick={() => { setResult(undefined); setRetry(retry + 1); }}>تلاش دوباره</button>
             ) : result.type === "failed" || result.type === "cancelled" ? (
               <Link href="/checkout?step=review" className="action action-primary">{result.type === "failed" ? "تلاش دوباره" : "ادامه ثبت سفارش"}</Link>
             ) : <Link href="/products" className="action action-primary">مشاهده محصولات</Link>}

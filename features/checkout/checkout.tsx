@@ -13,7 +13,7 @@ import { formatPrice } from "@/lib/format";
 import { cartSummaryTotalClass, cartTextActionClass } from "../cart/styles";
 import { checkoutCardClass, checkoutGridClass } from "./styles";
 import { CheckoutProgress } from "../cart/cart-shell";
-import { readCheckoutCart, synchronizePurchasedCart, useCart, useCartHydrated } from "../cart/store";
+import { readCheckoutCart, refreshCartFromStorage, synchronizePurchasedCart, useCart, useCartHydrated } from "../cart/store";
 import { mockPaymentMethod, type PaymentAttempt, type PaymentOutcome } from "../payments/model";
 import { cancelPayment, completeMockPayment, completedPayment, initiatePayment, withCheckoutLock } from "../payments/service";
 import type { CheckoutProduct } from "./catalog";
@@ -73,7 +73,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
   const previousStep = useRef<boolean | undefined>(undefined);
   const summary = quote.summary;
   const couponInvalid = summary.coupon.status !== "none" && summary.coupon.status !== "active";
-  const changed = review && draft.reviewedQuote !== null && draft.reviewedQuote !== quote.fingerprint;
+  const changed = review && draft.reviewedQuote !== quote.fingerprint;
   const cartValid = items.length > 0 && summary.invalidCount === 0 && summary.priceValid;
 
   useEffect(() => {
@@ -131,7 +131,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
   }
 
   async function beginPayment() {
-    if (busy.current) return;
+    if (busy.current || changed) return;
     busy.current = true;
     setProcessing(true);
     setNotice("");
@@ -143,7 +143,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
         return initiatePayment(localStorage, sessionId, fresh.fingerprint, fresh.summary.estimatedTotal);
       });
       if (!next) {
-        await useCart.persist.rehydrate();
+        await refreshCartFromStorage();
         setNotice(changedMessage);
         return;
       }
@@ -191,7 +191,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
         return completed;
       });
       if (!result) {
-        await useCart.persist.rehydrate();
+        await refreshCartFromStorage();
         setAttempt(undefined);
         setNotice(changedMessage);
         requestAnimationFrame(() => heading.current?.focus());
@@ -258,7 +258,7 @@ export function Checkout({ products }: { products: readonly CheckoutProduct[] })
           {review && <button type="button" className={`${cartTextActionClass} justify-self-start underline underline-offset-4`} onClick={goToShipping}>بازگشت به اطلاعات ارسال</button>}
           <div data-checkout-actions className="grid grid-cols-[minmax(0,1fr)] gap-x-3 gap-y-[7px] rounded-panel border border-border bg-surface p-[11px] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center checkout-sticky:fixed checkout-sticky:inset-x-0 checkout-sticky:bottom-0 checkout-sticky:z-[calc(var(--layer-header)-1)] checkout-sticky:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] checkout-sticky:rounded-none checkout-sticky:pt-2 checkout-sticky:pb-[calc(7px+env(safe-area-inset-bottom))] checkout-sticky:ps-[max(var(--gutter),env(safe-area-inset-right))] checkout-sticky:pe-[max(var(--gutter),env(safe-area-inset-left))]">
             <div data-checkout-action-total className="grid content-center gap-px text-caption text-muted-foreground [&>strong]:text-label [&>strong]:text-accent"><span>{summary.shippingCost === null ? "مبلغ فعلی سفارش" : "مبلغ نهایی سفارش"}</span><strong>{formatPrice(summary.estimatedTotal)}</strong></div>
-            <button type="submit" className="action action-primary whitespace-normal checkout-mobile:px-1.5 checkout-mobile:text-caption" disabled={processing || couponInvalid || !cartValid}>
+            <button type="submit" className="action action-primary whitespace-normal checkout-mobile:px-1.5 checkout-mobile:text-caption" disabled={processing || couponInvalid || !cartValid || changed}>
               {processing ? "در حال بررسی…" : review ? "ثبت سفارش و پرداخت آزمایشی" : "ادامه و بررسی سفارش"}
               <ArrowLeft size={17} className="shrink-0" aria-hidden="true" />
             </button>

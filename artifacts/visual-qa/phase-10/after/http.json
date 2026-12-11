@@ -1,0 +1,9 @@
+{
+  "seedRoutes": 20,
+  "linkTargets": 67,
+  "fragments": 65,
+  "broken": [],
+  "headers": "pass",
+  "demoIndexing": "pass",
+  "missingDetailsReturn404": "pass"
+}

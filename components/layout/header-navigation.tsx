@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PanelTrigger } from "@/features/products/panel-trigger";
 import { navigation } from "@/config/site";
 
 export function HeaderNavigation() {
@@ -18,7 +17,6 @@ export function HeaderNavigation() {
           ? <a {...props} key={href}>{label}</a>
           : <Link {...props} key={href} prefetch={false}>{label}</Link>;
       })}
-      <PanelTrigger className="min-h-touch whitespace-nowrap text-label hover:text-accent" view={{ kind: "help", topic: "contact" }} label="ارتباط با ما" />
     </nav>
   );
 }

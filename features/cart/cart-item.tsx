@@ -181,7 +181,7 @@ export const CartLineItem = memo(function CartLineItem({ item, product, variant,
           <button ref={editButton} type="button" className={cartTextActionClass} onClick={() => setEditing(true)} aria-label={`ویرایش رنگ و سایز ${name}`}>
             <Pencil size={15} aria-hidden="true" />ویرایش رنگ و سایز
           </button>
-          <button type="button" className={cartTextActionClass} onClick={moveToWishlist} aria-label={`انتقال ${name} به علاقه‌مندی‌ها`}>
+          <button type="button" className={cartTextActionClass} onClick={moveToWishlist} aria-label={`انتقال به علاقه‌مندی‌ها: ${name}`}>
             <Heart size={16} aria-hidden="true" />انتقال به علاقه‌مندی‌ها
           </button>
         </>}

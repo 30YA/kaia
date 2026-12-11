@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, Package } from "lucide-react";
+import { Bell, Headphones, Package } from "lucide-react";
 import { useRef, useState } from "react";
 import { formatDate, formatNumber } from "@/lib/format";
 import { useAccountData } from "../account/data";
@@ -10,6 +10,7 @@ import { LogoutAction } from "../auth/account-actions";
 import { useAuthSession } from "../auth/session-provider";
 import { OrdersUnavailable } from "../orders/account-views";
 import { ThemePreferences } from "../theme/theme-toggle";
+import { ticketHref } from "../support/model";
 import { getUnreadCount } from "./service";
 
 export function NotificationsView() {
@@ -29,7 +30,7 @@ export function NotificationsView() {
     {notificationError && <p role="alert" className="mb-3 text-label text-error">ذخیره وضعیت اعلان‌ها در مرورگر ممکن نشد.</p>}
     {orderError && preferences.orders && <div className="mb-3"><OrdersUnavailable /></div>}
     {visible.length ? <ul className="grid gap-2">{visible.map((row) => {
-      const Icon = row.type === "orders" ? Package : Bell;
+      const Icon = row.type === "orders" ? Package : row.type === "support" ? Headphones : Bell;
       return <li key={row.id} className={`${accountCard} grid gap-2 ${row.readAt === undefined ? "border-s-accent bg-muted" : ""}`}>
         <div className="flex flex-wrap items-center gap-2">
           <Icon className="text-accent" size={18} aria-hidden="true" />
@@ -39,6 +40,7 @@ export function NotificationsView() {
         <p className="text-label text-muted-foreground">{row.description} · {formatDate(row.createdAt, true)}</p>
         <div className="flex flex-wrap gap-2">
           {row.relatedOrderId && <Link href={`/account/orders/${row.relatedOrderId}`} className={accountButton} onClick={() => markRead([row])}>مشاهده سفارش مرتبط</Link>}
+          {row.relatedTicketId && <Link href={ticketHref(row.relatedTicketId)} className={accountButton} onClick={() => markRead([row])}>مشاهده درخواست مرتبط</Link>}
           {row.readAt === undefined && <button className={accountButton} onClick={() => {
             markRead([row]);
             filter.current?.focus({ preventScroll: true });
@@ -59,7 +61,7 @@ export function AccountSettings() {
     <div className="grid max-w-3xl gap-3">
       <section className={`${accountCard} grid gap-3`}><h2>ظاهر فروشگاه</h2><ThemePreferences /></section>
       <section className={`${accountCard} grid gap-2`}><h2>ترجیحات اطلاع‌رسانی</h2>
-        {([["orders", "اعلان‌های سفارش در سایت"], ["brand", "تازه‌های کایا در سایت"]] as const).map(([key, title]) =>
+        {([["orders", "اعلان‌های سفارش در سایت"], ["brand", "تازه‌های کایا در سایت"], ["support", "اعلان‌های پشتیبانی در سایت"]] as const).map(([key, title]) =>
           <label key={key} className="flex min-h-touch items-center gap-2 text-label">
             <input type="checkbox" className="size-5 accent-accent" checked={preferences[key]} onChange={(event) => setPreference(key, event.target.checked)} />{title}
           </label>)}

@@ -62,6 +62,11 @@ export function CartPage({ catalog }: { catalog: CartCatalog }) {
           <Link className="action action-primary mt-2" href="/products">مشاهده محصولات<ArrowLeft size={17} aria-hidden="true" /></Link>
         </section>
       )}
+      <nav aria-label="راهنمای سبد خرید" className="mt-4 flex flex-wrap gap-x-4 text-label text-accent [&>a]:inline-flex [&>a]:min-h-touch [&>a]:items-center [&>a:hover]:underline">
+        <Link href="/shipping" prefetch={false}>راهنمای ارسال</Link>
+        <Link href="/faq#discount-code" prefetch={false}>راهنمای کد تخفیف</Link>
+        <Link href="/support" prefetch={false}>مرکز پشتیبانی</Link>
+      </nav>
       {recommendations.length > 0 && (
         <section data-cart-recommendations className="mt-section border-bs border-border pt-[clamp(24px,3vw,40px)]" aria-labelledby="cart-recommendations-heading">
           <h2 id="cart-recommendations-heading" className="text-heading">شاید این‌ها هم به سلیقه‌ات بخورن.</h2>

@@ -5,6 +5,7 @@ import { cartItemKey, replaceVariant, sanitizeCart, setProductQuantity, totalQua
 import { isCheckoutReady, resolveCart, summarizeCart } from "../features/cart/pricing";
 import { evaluateCoupon } from "../features/promotions/coupons";
 import { getProducts } from "../features/products/service";
+import { decodeCartStorage } from "../features/cart/persistence";
 
 const [baseProduct] = getProducts();
 const [baseVariant, secondVariant] = baseProduct.variants;
@@ -14,6 +15,14 @@ const product = { ...baseProduct, variants: [first, second] };
 const item = (quantity: number, variantId = first.id): CartItem => ({ productId: product.id, variantId, quantity });
 const key = cartItemKey(item(1));
 const summary = (items: CartItem[], coupon: string | null = null) => summarizeCart(resolveCart(items, [product]), coupon);
+
+test("decodes legacy and current carts consistently and recovers from malformed storage", () => {
+  for (const version of [undefined, 0, 1, 2]) {
+    const raw = JSON.stringify({ version, state: { items: [item(1), item(2)], couponCode: "kaia10", settledOrderIds: ["prior"] } });
+    assert.deepEqual(decodeCartStorage(raw), { version: 2, state: { items: [item(3)], couponCode: "KAIA10", settledOrderIds: ["prior"] } });
+  }
+  for (const raw of [null, "null", "{", "{}", '{"version":99,"state":{}}']) assert.equal(decodeCartStorage(raw), null);
+});
 
 test("prices each line at its current variant price and counts the product discount once", () => {
   const lines = resolveCart([item(2), item(1, second.id)], [product]);

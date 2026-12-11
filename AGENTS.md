@@ -31,3 +31,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Treat `/products` query parameters as the source of truth for catalog state. Keep catalog filtering, sorting and pagination server-side.
 - Keep changes within the current phase. Product, checkout, account, order and admin routes require explicit scope.
 - Develop the admin panel in its own repository. This repository covers the storefront and customer account.
+- Share pricing and stock rules across product, cart, checkout and order flows. Keep paid order snapshots independent of live catalog data.
+- Validate URL, browser storage and future API data at their boundaries. Keep personal fields and free text out of persistent demo storage. Mock auth must stay scoped to the demo.
+- Keep the backend in its own project. Use the storefront's service boundaries and [integration handoff](docs/backend/migration-plan.md) when connecting it.
